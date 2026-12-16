@@ -1,0 +1,59 @@
+// Root build: packages the three sub-projects into a single Ignition module (.modl file).
+plugins {
+    base
+    alias(libs.plugins.modl)
+}
+
+allprojects {
+    version = "0.1.0-SNAPSHOT"
+    group = "com.duncanautomation.dasocket"
+}
+
+subprojects {
+    // Compile for Java 17 (what Ignition 8.3 runs), whichever JDK 17+ is installed.
+    tasks.withType<JavaCompile>().configureEach {
+        options.release.set(17)
+        options.encoding = "UTF-8"
+    }
+}
+
+ignitionModule {
+    fileName.set("daSocket")
+    name.set("daSocket")
+    id.set("com.duncanautomation.dasocket")
+    moduleVersion.set("${project.version}")
+    moduleDescription.set("WebSocket client for Ignition: an Event Streams source with automatic reconnect, plus system.dasocket scripting functions.")
+    requiredIgnitionVersion.set("8.3.0")
+    requiredFrameworkVersion.set("8")
+
+    // We plug into the Event Streams module in both the Gateway and the Designer.
+    moduleDependencySpecs {
+        register("com.inductiveautomation.eventstream") {
+            scope = "GD"
+            required = true
+        }
+    }
+
+    // Which code runs where: G = Gateway, D = Designer.
+    projectScopes.putAll(
+        mapOf(
+            ":common" to "GD",
+            ":gateway" to "G",
+            ":designer" to "D",
+        )
+    )
+
+    // The classes Ignition starts when the module loads.
+    hooks.putAll(
+        mapOf(
+            "com.duncanautomation.dasocket.gateway.GatewayHook" to "G",
+            "com.duncanautomation.dasocket.designer.DesignerHook" to "D",
+        )
+    )
+
+    // Unsigned modules install on a gateway started in developer mode. Sign before production use.
+    // Free module: runs without a license (no 2-hour trial timer).
+    freeModule.set(true)
+
+    skipModlSigning.set(true)
+}
