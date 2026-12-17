@@ -1,11 +1,20 @@
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+fun buildTimestamp(): String {
+    val formatter = DateTimeFormatter.ofPattern("yyyyMMddHH")
+    return LocalDateTime.now().format(formatter)
+}
+
 // Root build: packages the three sub-projects into a single Ignition module (.modl file).
 plugins {
     base
     alias(libs.plugins.modl)
 }
-
+//Get a timestamp value for the module build
+val timeStamp = buildTimestamp()
 allprojects {
-    version = "0.1.0-SNAPSHOT"
+    version = "3.0.0.$timeStamp"
     group = "com.duncanautomation.dasocket"
 }
 
@@ -20,7 +29,7 @@ subprojects {
 
 ignitionModule {
     fileName.set("daSocket")
-    name.set("daSocket")
+    name.set("Web Socket Module")
     id.set("com.duncanautomation.dasocket")
     moduleVersion.set("${project.version}")
     moduleDescription.set("WebSocket client for Ignition: system.dasocket scripting functions with automatic reconnect, plus an Event Streams source when Event Streams is installed.")
@@ -84,4 +93,10 @@ val licenseHtml by tasks.registering {
 
 // The module packaging tasks read license.html, so make sure it exists first.
 tasks.withType<io.ia.sdk.gradle.modl.task.WriteModuleXml>().configureEach { dependsOn(licenseHtml) }
-tasks.withType<io.ia.sdk.gradle.modl.task.AssembleModuleStructure>().configureEach { dependsOn(licenseHtml) }
+tasks.withType<io.ia.sdk.gradle.modl.task.AssembleModuleStructure>().configureEach {
+    dependsOn(licenseHtml)
+    // The version has a timestamp, so each build names its jars differently. Clear out the last build's
+    // jars first, or packaging fails with "Library ... exists in multiple versions".
+    val contentDir = moduleContentDir
+    doFirst { delete(contentDir) }
+}
