@@ -47,7 +47,7 @@ public final class ConnectionManager {
 
         if (connections.putIfAbsent(name, connection) != null) {
             throw new IllegalStateException("A daSocket connection named '" + name + "' already exists. "
-                + "Give each WebSocket source its own connection name.");
+                + "Close it first, or use a different connection name.");
         }
         connection.start();
         return connection;

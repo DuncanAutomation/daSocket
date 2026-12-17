@@ -1,7 +1,13 @@
 package com.duncanautomation.dasocket.designer;
 
 import com.duncanautomation.dasocket.DaSocketModule;
+import com.duncanautomation.dasocket.scripting.DaSocketFunctions;
+import com.duncanautomation.dasocket.scripting.DaSocketScriptModule;
+import com.inductiveautomation.ignition.client.gateway_interface.GatewayConnection;
 import com.inductiveautomation.ignition.common.licensing.LicenseState;
+import com.inductiveautomation.ignition.common.rpc.proto.ProtoRpcSerializer;
+import com.inductiveautomation.ignition.common.script.ScriptManager;
+import com.inductiveautomation.ignition.common.script.hints.PropertiesFileDocProvider;
 import com.inductiveautomation.ignition.designer.model.AbstractDesignerModuleHook;
 import com.inductiveautomation.ignition.designer.model.DesignerContext;
 import org.slf4j.Logger;
@@ -16,6 +22,19 @@ import org.slf4j.LoggerFactory;
 public class DesignerHook extends AbstractDesignerModuleHook {
 
     private final Logger logger = LoggerFactory.getLogger("daSocket");
+
+    /**
+     * Adds system.dasocket to Designer scripting (Script Console, autocomplete). Each call is
+     * forwarded to the Gateway, where the connections live.
+     */
+    @Override
+    public void initializeScriptManager(ScriptManager manager) {
+        super.initializeScriptManager(manager);
+        DaSocketFunctions gateway = GatewayConnection.getRpcInterface(
+            ProtoRpcSerializer.DEFAULT_INSTANCE, DaSocketModule.MODULE_ID, DaSocketFunctions.class);
+        manager.addScriptModule("system.dasocket", new DaSocketScriptModule(gateway),
+            new PropertiesFileDocProvider());
+    }
 
     @Override
     public void startup(DesignerContext context, LicenseState activationState) throws Exception {

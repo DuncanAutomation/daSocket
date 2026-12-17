@@ -3,13 +3,18 @@ package com.duncanautomation.dasocket.gateway;
 import com.duncanautomation.dasocket.DaSocketModule;
 import com.duncanautomation.dasocket.gateway.connection.ConnectionManager;
 import com.duncanautomation.dasocket.gateway.eventstream.EventStreamInstaller;
-import com.duncanautomation.dasocket.gateway.scripting.DaSocketScriptModule;
+import com.duncanautomation.dasocket.gateway.scripting.GatewayDaSocketFunctions;
+import com.duncanautomation.dasocket.scripting.DaSocketScriptModule;
+import java.util.Optional;
+
 import com.inductiveautomation.ignition.common.licensing.LicenseState;
+import com.inductiveautomation.ignition.common.rpc.proto.ProtoRpcSerializer;
 import com.inductiveautomation.ignition.common.script.ScriptManager;
 import com.inductiveautomation.ignition.common.script.hints.PropertiesFileDocProvider;
 import com.inductiveautomation.ignition.gateway.model.AbstractGatewayModuleHook;
 import com.inductiveautomation.ignition.gateway.model.GatewayContext;
 import com.inductiveautomation.ignition.gateway.model.ModuleState;
+import com.inductiveautomation.ignition.gateway.rpc.GatewayRpcImplementation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +23,7 @@ public class GatewayHook extends AbstractGatewayModuleHook {
 
     private final Logger logger = LoggerFactory.getLogger("daSocket");
     private final ConnectionManager connections = new ConnectionManager();
+    private final GatewayDaSocketFunctions functions = new GatewayDaSocketFunctions(connections);
 
     @Override
     public void setup(GatewayContext context) {
@@ -49,8 +55,14 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     @Override
     public void initializeScriptManager(ScriptManager manager) {
         super.initializeScriptManager(manager);
-        manager.addScriptModule("system.dasocket", new DaSocketScriptModule(connections),
+        manager.addScriptModule("system.dasocket", new DaSocketScriptModule(functions),
             new PropertiesFileDocProvider());
+    }
+
+    /** Lets the Designer's system.dasocket functions call the real ones here, over RPC. */
+    @Override
+    public Optional<GatewayRpcImplementation> getRpcImplementation() {
+        return Optional.of(GatewayRpcImplementation.of(ProtoRpcSerializer.DEFAULT_INSTANCE, functions));
     }
 
     @Override

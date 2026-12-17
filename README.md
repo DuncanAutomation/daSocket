@@ -17,15 +17,20 @@ is off, and the script functions still load.
   It reconnects with exponential backoff and pings to keep the socket alive. Every message it receives
   goes into the stream: text frames as a `String` and binary frames as a `byte[]`. The metadata carries
   `connectionName`, `url`, `messageType` and `receivedAt`.
-- **`system.dasocket` script functions (Gateway scope):** `send(name, message)`, `sendBinary(name, data)`,
-  `getStatus(name)`, `getLastError(name)`, `getConnectionNames()` and `reconnect(name)`.
+- **`system.dasocket` script functions (Gateway and Designer scope):** `hello()`,
+  `open(name, url[, headers, sendOnOpen])`, `close(name)`, `send(name, message)`, `sendBinary(name, data)`,
+  `readMessages(name[, max])`, `getStatus(name)`, `getLastError(name)`, `getConnectionNames()` and
+  `reconnect(name)`. Connections always live on the Gateway. In the Designer, each call is forwarded
+  to the Gateway over RPC, so the Script Console and autocomplete see the same functions.
+  A connection made with `open()` keeps its received text messages (up to 1000) until
+  `readMessages()` takes them.
 
 ## Layout
 
 | Folder      | Runs in            | Contents                                                     |
 |-------------|--------------------|--------------------------------------------------------------|
-| `common/`   | Gateway + Designer | Module ids and `WebSocketSourceConfig` (the saved settings)  |
-| `gateway/`  | Gateway            | Connection code, Event Streams source, script functions      |
+| `common/`   | Gateway + Designer | Module ids, saved settings, `system.dasocket` definitions    |
+| `gateway/`  | Gateway            | Connection code, Event Streams source, real script functions |
 | `designer/` | Designer           | The settings panel shown in the Event Streams editor         |
 
 ## Build
@@ -76,15 +81,20 @@ certificate from a certificate authority instead.
    Accept the certificate when asked. To use the unsigned module
    instead, start the gateway with `-Dignition.allowunsignedmodules=true` in the wrapper JVM args.
 2. Restart the gateway if it does not load the module right away.
-3. If Event Streams is installed: in the Designer, create an Event Stream and pick the **WebSocket** source. Set a connection name and
-   a URL, for example `wss://ws.postman-echo.com/raw`, and add a Logger handler.
-4. From a gateway script, call `system.dasocket.send("myConnection", "hello")`.
+3. In the Designer, open **Tools > Script Console** and run:
 
-Without Event Streams there is not yet a way to open a connection, because only an Event Streams
-source opens one today. The script functions work on connections that are already open.
+   ```python
+   print system.dasocket.hello()                       # Hello World
+   system.dasocket.open("echo", "wss://ws.postman-echo.com/raw")
+   print system.dasocket.getStatus("echo")             # CONNECTING, then OPEN
+   system.dasocket.send("echo", "hi")
+   print system.dasocket.readMessages("echo")          # [u'hi']
+   system.dasocket.close("echo")
+   ```
 
-The script functions are gateway-scoped, so the Designer's Script Console can't see them yet.
-Supporting it would take an RPC call from the Designer to the Gateway.
+4. If Event Streams is installed, you can also create an Event Stream and pick the **WebSocket** source.
+   Its connection name works with `send()`, `getStatus()` and the other functions. Its messages go to the
+   stream, not to `readMessages()`.
 
 ## License
 
