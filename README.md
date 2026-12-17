@@ -101,6 +101,12 @@ certificate from a certificate authority instead.
    Its connection name works with `send()`, `getStatus()` and the other functions. Its messages go to the
    stream, not to `readMessages()`.
 
+### Self-test script
+
+`jython/daSocketTest.py` runs hello, open, send/echo and close and prints PASS or FAIL for each step.
+In the Designer, create a Project Library script named `daSocketTest`, paste the file in, save the
+project, then run `daSocketTest.runTest()` in the Script Console. Pass a URL to test another server.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). The build copies the same text into the module, so the gateway shows it at install.
