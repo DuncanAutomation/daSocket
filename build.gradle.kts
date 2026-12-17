@@ -23,15 +23,17 @@ ignitionModule {
     name.set("daSocket")
     id.set("com.duncanautomation.dasocket")
     moduleVersion.set("${project.version}")
-    moduleDescription.set("WebSocket client for Ignition: an Event Streams source with automatic reconnect, plus system.dasocket scripting functions.")
+    moduleDescription.set("WebSocket client for Ignition: system.dasocket scripting functions with automatic reconnect, plus an Event Streams source when Event Streams is installed.")
     requiredIgnitionVersion.set("8.3.0")
     requiredFrameworkVersion.set("8")
 
-    // We plug into the Event Streams module in both the Gateway and the Designer.
+    // Event Streams is optional. When it is installed, daSocket loads after it and adds a "WebSocket"
+    // source to it (Gateway and Designer). When it is missing, daSocket still installs and the
+    // system.dasocket scripting functions work; only the Event Streams source is skipped.
     moduleDependencySpecs {
         register("com.inductiveautomation.eventstream") {
             scope = "GD"
-            required = true
+            required = false
         }
     }
 

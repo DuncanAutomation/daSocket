@@ -21,12 +21,19 @@ public class GatewayHook extends AbstractGatewayModuleHook {
 
     @Override
     public void setup(GatewayContext context) {
-        if (eventStreamsAvailable(context)) {
+        // Event Streams is optional. EventStreamInstaller is the only class here that touches Event
+        // Streams, and it is loaded only if the module is present, so nothing breaks without it.
+        if (!eventStreamsAvailable(context)) {
+            logger.info("Event Streams is not installed, so the WebSocket Event Streams source is off. "
+                + "The system.dasocket scripting functions still work.");
+            return;
+        }
+        try {
             EventStreamInstaller.install(context, connections);
             logger.info("Registered the WebSocket source with Event Streams");
-        } else {
-            logger.warn("The Event Streams module is not installed or not running, "
-                + "so the WebSocket source is not available.");
+        } catch (LinkageError e) {
+            // Safety net: Event Streams is listed but its classes could not be loaded.
+            logger.warn("Could not register the WebSocket source with Event Streams.", e);
         }
     }
 

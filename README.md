@@ -9,7 +9,11 @@ It also leaks threads when scripts restart. daSocket moves the connection into a
 
 ## What it adds
 
-- **A "WebSocket" source for Event Streams.** Each source holds one connection open while its stream runs.
+daSocket installs on any Ignition 8.3 gateway. Event Streams is optional: the WebSocket source below
+appears only when the Event Streams module is installed. Without it, the gateway log says the source
+is off, and the script functions still load.
+
+- **A "WebSocket" source for Event Streams (needs the Event Streams module).** Each source holds one connection open while its stream runs.
   It reconnects with exponential backoff and pings to keep the socket alive. Every message it receives
   goes into the stream: text frames as a `String` and binary frames as a `byte[]`. The metadata carries
   `connectionName`, `url`, `messageType` and `receivedAt`.
@@ -72,9 +76,12 @@ certificate from a certificate authority instead.
    Accept the certificate when asked. To use the unsigned module
    instead, start the gateway with `-Dignition.allowunsignedmodules=true` in the wrapper JVM args.
 2. Restart the gateway if it does not load the module right away.
-3. In the Designer, create an Event Stream and pick the **WebSocket** source. Set a connection name and
+3. If Event Streams is installed: in the Designer, create an Event Stream and pick the **WebSocket** source. Set a connection name and
    a URL, for example `wss://ws.postman-echo.com/raw`, and add a Logger handler.
 4. From a gateway script, call `system.dasocket.send("myConnection", "hello")`.
+
+Without Event Streams there is not yet a way to open a connection, because only an Event Streams
+source opens one today. The script functions work on connections that are already open.
 
 The script functions are gateway-scoped, so the Designer's Script Console can't see them yet.
 Supporting it would take an RPC call from the Designer to the Gateway.
