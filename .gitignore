@@ -32,3 +32,10 @@ bin/
 .gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
+
+### Signing secrets (keep out of git; see README "Signing the module") ###
+gradle.properties
+*.jks
+*.p12
+*.pfx
+*.keystore

@@ -52,9 +52,12 @@ ignitionModule {
         )
     )
 
-    // Unsigned modules install on a gateway started in developer mode. Sign before production use.
     // Free module: runs without a license (no 2-hour trial timer).
     freeModule.set(true)
 
-    skipModlSigning.set(true)
+    // Signing: the module is signed only when signing settings are found (see README, "Signing the module").
+    // They live outside this repo, normally in ~/.gradle/gradle.properties, so keystores and passwords never
+    // reach git. Without them the build still makes daSocket.unsigned.modl, which installs only on a
+    // gateway that allows unsigned modules.
+    skipModlSigning.set(!providers.gradleProperty("ignition.signing.keystoreFile").isPresent)
 }
