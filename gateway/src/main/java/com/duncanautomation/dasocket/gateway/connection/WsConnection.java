@@ -126,6 +126,7 @@ public final class WsConnection {
             ws = socket;
             socket = null;
             state = State.CLOSED;
+            lock.notifyAll();
         }
         if (ws != null) {
             ws.sendClose(WebSocket.NORMAL_CLOSURE, "Gateway shutting down")
@@ -152,6 +153,25 @@ public final class WsConnection {
             ws.abort();
         }
         connect();
+    }
+
+    /**
+     * Waits until the connection is OPEN, it is stopped, or the time runs out.
+     *
+     * @return true if the connection is open
+     */
+    public boolean awaitOpen(long timeoutMs) throws InterruptedException {
+        long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
+        synchronized (lock) {
+            while (state != State.OPEN && !stopped) {
+                long remainingMs = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime());
+                if (remainingMs <= 0) {
+                    break;
+                }
+                lock.wait(remainingMs);
+            }
+            return state == State.OPEN;
+        }
     }
 
     /** Queues a text message. The future completes when it has been handed to the network. */
@@ -205,6 +225,7 @@ public final class WsConnection {
                 }
                 socket = ws;
                 state = State.OPEN;
+                lock.notifyAll();
                 lastError = null;
                 nextDelayMs = reconnectMinMs;
                 sendChain = CompletableFuture.completedFuture(null);

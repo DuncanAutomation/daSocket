@@ -25,49 +25,85 @@ import com.duncanautomation.dasocket.scripting.DaSocketFunctions;
 public final class GatewayDaSocketFunctions implements DaSocketFunctions {
 
     static final int INBOX_LIMIT = 1000;
+    /** How long open() waits for the connection before returning its state. */
+    static final long OPEN_WAIT_MS = 5_000;
+    /** How long send() waits for a connecting socket to open, and then for the send to finish. */
     private static final long SEND_TIMEOUT_SEC = 10;
 
+    /** A connection a script opened: the settings it was opened with, and its inbox. */
+    private record ScriptConnection(String url, String headers, String sendOnOpen, LinkedBlockingDeque<String> inbox) {
+        boolean sameSettings(String url, String headers, String sendOnOpen) {
+            return this.url.equals(url) && this.headers.equals(headers) && this.sendOnOpen.equals(sendOnOpen);
+        }
+    }
+
     private final ConnectionManager connections;
-    private final Map<String, LinkedBlockingDeque<String>> inboxes = new ConcurrentHashMap<>();
+    private final Map<String, ScriptConnection> opened = new ConcurrentHashMap<>();
 
     public GatewayDaSocketFunctions(ConnectionManager connections) {
         this.connections = connections;
     }
 
+    /**
+     * Opens a connection, or reuses one a script already opened with that name:
+     * same settings: keeps it as is (unread messages stay); different settings: closes it and
+     * opens a new one. A name used by an Event Streams source is refused.
+     */
     @Override
-    public void open(String connectionName, String url, String headers, String sendOnOpen) {
+    public String open(String connectionName, String url, String headers, String sendOnOpen) {
         String name = requireName(connectionName);
-        var config = new WebSocketSourceConfig(name, url, headers, sendOnOpen,
-            WebSocketSourceConfig.DEFAULT_RECONNECT_MIN_MS,
-            WebSocketSourceConfig.DEFAULT_RECONNECT_MAX_MS,
-            WebSocketSourceConfig.DEFAULT_PING_INTERVAL_SEC);
-        var inbox = new LinkedBlockingDeque<String>(INBOX_LIMIT);
-        // open() throws if the name is taken, so an existing connection's inbox is never replaced.
-        connections.open(name, config, (connection, message) -> {
-            if (message.isText()) {
-                // Full: drop the oldest message to make room.
-                while (!inbox.offerLast(message.text())) {
-                    inbox.pollFirst();
-                }
+        String cleanUrl = url == null ? "" : url.trim();
+        String cleanHeaders = headers == null ? "" : headers;
+        String cleanSendOnOpen = sendOnOpen == null ? "" : sendOnOpen;
+
+        WsConnection connection;
+        synchronized (this) {
+            ScriptConnection existing = opened.get(name);
+            boolean exists = connections.get(name).isPresent();
+            if (exists && existing == null) {
+                throw new IllegalStateException("The name '" + name + "' is used by an Event Streams "
+                    + "WebSocket source, so a script can't open it. Pick another name.");
             }
-        });
-        inboxes.put(name, inbox);
+            if (exists && existing.sameSettings(cleanUrl, cleanHeaders, cleanSendOnOpen)) {
+                connection = connections.get(name).orElseThrow();
+            } else {
+                if (exists) {
+                    close(name); // same name, new settings: replace it
+                }
+                var config = new WebSocketSourceConfig(name, cleanUrl, cleanHeaders, cleanSendOnOpen,
+                    WebSocketSourceConfig.DEFAULT_RECONNECT_MIN_MS,
+                    WebSocketSourceConfig.DEFAULT_RECONNECT_MAX_MS,
+                    WebSocketSourceConfig.DEFAULT_PING_INTERVAL_SEC);
+                var inbox = new LinkedBlockingDeque<String>(INBOX_LIMIT);
+                connection = connections.open(name, config, (c, message) -> {
+                    if (message.isText()) {
+                        // Full: drop the oldest message to make room.
+                        while (!inbox.offerLast(message.text())) {
+                            inbox.pollFirst();
+                        }
+                    }
+                });
+                opened.put(name, new ScriptConnection(cleanUrl, cleanHeaders, cleanSendOnOpen, inbox));
+            }
+        }
+        awaitOpen(connection, OPEN_WAIT_MS);
+        return connection.getState().name();
     }
 
     @Override
-    public void close(String connectionName) {
+    public synchronized void close(String connectionName) {
         connections.close(connectionName);
-        inboxes.remove(connectionName);
+        opened.remove(connectionName);
     }
 
     @Override
     public void send(String connectionName, String message) {
-        await(find(connectionName).sendText(message));
+        await(findOpen(connectionName).sendText(message));
     }
 
     @Override
     public void sendBinary(String connectionName, byte[] data) {
-        await(find(connectionName).sendBinary(data));
+        await(findOpen(connectionName).sendBinary(data));
     }
 
     @Override
@@ -93,10 +129,10 @@ public final class GatewayDaSocketFunctions implements DaSocketFunctions {
     @Override
     public List<String> readMessages(String connectionName, int max) {
         find(connectionName);
-        var inbox = inboxes.get(connectionName);
+        var script = opened.get(connectionName);
         List<String> out = new ArrayList<>();
-        if (inbox != null) {
-            inbox.drainTo(out, Math.max(0, max));
+        if (script != null) {
+            script.inbox().drainTo(out, Math.max(0, max));
         }
         return out;
     }
@@ -104,6 +140,27 @@ public final class GatewayDaSocketFunctions implements DaSocketFunctions {
     private WsConnection find(String name) {
         return connections.get(name).orElseThrow(() -> new IllegalArgumentException(
             "No daSocket connection named '" + name + "'. Known connections: " + connections.names()));
+    }
+
+    /** Finds a connection and, if it is still connecting, waits for it to open. */
+    private WsConnection findOpen(String name) {
+        WsConnection connection = find(name);
+        if (!awaitOpen(connection, SEND_TIMEOUT_SEC * 1000)) {
+            String error = connection.getLastError();
+            throw new IllegalStateException("Connection '" + name + "' did not open within "
+                + SEND_TIMEOUT_SEC + " s (state " + connection.getState()
+                + (error == null ? "" : ", last error: " + error) + ")");
+        }
+        return connection;
+    }
+
+    private static boolean awaitOpen(WsConnection connection, long timeoutMs) {
+        try {
+            return connection.awaitOpen(timeoutMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
     }
 
     private static String requireName(String name) {

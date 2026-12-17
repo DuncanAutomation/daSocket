@@ -35,17 +35,17 @@ public class DaSocketScriptModule {
     }
 
     @JythonElement(docBundlePrefix = "DaSocketScriptModule")
-    public void open(@ScriptArg("connectionName") String connectionName,
-                     @ScriptArg("url") String url) {
-        functions.open(connectionName, url, "", "");
+    public String open(@ScriptArg("connectionName") String connectionName,
+                       @ScriptArg("url") String url) {
+        return functions.open(connectionName, url, "", "");
     }
 
     @JythonElement(docBundlePrefix = "DaSocketScriptModule")
-    public void open(@ScriptArg("connectionName") String connectionName,
-                     @ScriptArg("url") String url,
-                     @ScriptArg("headers") String headers,
-                     @ScriptArg("sendOnOpen") String sendOnOpen) {
-        functions.open(connectionName, url, headers == null ? "" : headers, sendOnOpen == null ? "" : sendOnOpen);
+    public String open(@ScriptArg("connectionName") String connectionName,
+                       @ScriptArg("url") String url,
+                       @ScriptArg("headers") String headers,
+                       @ScriptArg("sendOnOpen") String sendOnOpen) {
+        return functions.open(connectionName, url, headers == null ? "" : headers, sendOnOpen == null ? "" : sendOnOpen);
     }
 
     @JythonElement(docBundlePrefix = "DaSocketScriptModule")

@@ -23,7 +23,9 @@ is off, and the script functions still load.
   `reconnect(name)`. Connections always live on the Gateway. In the Designer, each call is forwarded
   to the Gateway over RPC, so the Script Console and autocomplete see the same functions.
   A connection made with `open()` keeps its received text messages (up to 1000) until
-  `readMessages()` takes them.
+  `readMessages()` takes them. Calling `open()` again with the same name and settings keeps the
+  existing connection; with new settings it replaces it. `send()` waits up to 10 s for a connection
+  that is still connecting.
 
 ## Layout
 
@@ -85,9 +87,9 @@ certificate from a certificate authority instead.
 
    ```python
    print system.dasocket.hello()                       # Hello World
-   system.dasocket.open("echo", "wss://ws.postman-echo.com/raw")
-   print system.dasocket.getStatus("echo")             # CONNECTING, then OPEN
+   print system.dasocket.open("echo", "wss://ws.postman-echo.com/raw")   # OPEN (waits up to 5 s)
    system.dasocket.send("echo", "hi")
+   import time; time.sleep(1)                          # give the echo a moment to arrive
    print system.dasocket.readMessages("echo")          # [u'hi']
    system.dasocket.close("echo")
    ```

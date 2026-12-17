@@ -12,8 +12,12 @@ import com.inductiveautomation.ignition.common.rpc.RpcInterface;
 @RpcInterface(packageId = "dasocket")
 public interface DaSocketFunctions {
 
-    /** Opens a named connection. headers is "Name: value" lines; sendOnOpen is sent after each connect. */
-    void open(String connectionName, String url, String headers, String sendOnOpen);
+    /**
+     * Opens a named connection, or keeps the existing one if a script already opened it with the same
+     * settings. Waits up to 5 s for it to connect and returns its state (OPEN, CONNECTING, ...).
+     * headers is "Name: value" lines; sendOnOpen is sent after each connect.
+     */
+    String open(String connectionName, String url, String headers, String sendOnOpen);
 
     void close(String connectionName);
 
