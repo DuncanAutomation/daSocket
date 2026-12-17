@@ -26,7 +26,7 @@ It also leaks threads when scripts restart. daSocket moves the connection into a
 
 ## Build
 
-You need JDK 17. Gradle downloads itself through the wrapper.
+You need JDK 17 or newer (tested with 17, 21 and 25). The build always produces Java 17 bytecode, which is what Ignition 8.3 runs. Gradle 9.2.1 downloads itself through the wrapper.
 
 ```
 gradlew.bat build
