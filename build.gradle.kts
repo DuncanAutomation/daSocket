@@ -10,7 +10,8 @@ allprojects {
 }
 
 subprojects {
-    // Compile for Java 17 (what Ignition 8.3 runs), whichever JDK 17+ is installed.
+    // Compile for Java 17 (what Ignition 8.3 runs), whichever JDK 17+ is installed (17, 21 and 25 all work).
+    // "release" also stops code from using Java APIs newer than 17, so no separate JDK 17 toolchain is needed.
     tasks.withType<JavaCompile>().configureEach {
         options.release.set(17)
         options.encoding = "UTF-8"
