@@ -18,14 +18,16 @@ is off, and the script functions still load.
   goes into the stream: text frames as a `String` and binary frames as a `byte[]`. The metadata carries
   `connectionName`, `url`, `messageType` and `receivedAt`.
 - **`system.dasocket` script functions (Gateway and Designer scope):** `hello()`,
-  `open(name, url[, headers, sendOnOpen])`, `close(name)`, `send(name, message)`, `sendBinary(name, data)`,
+  `open(name, url[, headers, sendOnOpen][, timeoutMs])`, `close(name)`, `send(name, message)`, `sendBinary(name, data)`,
   `readMessages(name[, max])`, `getStatus(name)`, `getLastError(name)`, `getConnectionNames()` and
   `reconnect(name)`. Connections always live on the Gateway. In the Designer, each call is forwarded
   to the Gateway over RPC, so the Script Console and autocomplete see the same functions.
   A connection made with `open()` keeps its received text messages (up to 1000) until
-  `readMessages()` takes them. Calling `open()` again with the same name and settings keeps the
-  existing connection; with new settings it replaces it. `send()` waits up to 10 s for a connection
-  that is still connecting.
+  `readMessages()` takes them. `open()` waits for the connection (5 s by default, up to 60 s) and
+  returns `"OPEN"`, or `"FAILED: <reason>"` after closing the failed connection so you can simply try
+  again. Calling `open()` with a name that is already open with the same settings keeps that
+  connection; with new settings it replaces it. `send()` waits up to 10 s for a connection that is
+  reconnecting.
 
 ## Layout
 
@@ -87,7 +89,8 @@ certificate from a certificate authority instead.
 
    ```python
    print system.dasocket.hello()                       # Hello World
-   print system.dasocket.open("echo", "wss://ws.postman-echo.com/raw")   # OPEN (waits up to 5 s)
+   result = system.dasocket.open("echo", "wss://ws.postman-echo.com/raw", 10000)  # wait up to 10 s
+   print result                                        # OPEN, or FAILED: <reason>
    system.dasocket.send("echo", "hi")
    import time; time.sleep(1)                          # give the echo a moment to arrive
    print system.dasocket.readMessages("echo")          # [u'hi']

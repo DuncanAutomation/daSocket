@@ -213,7 +213,7 @@ public final class WsConnection {
 
         builder.buildAsync(uri, new Handler()).whenComplete((ws, error) -> {
             if (error != null) {
-                lastError = rootMessage(error);
+                lastError = connectErrorMessage(error);
                 logger.warn("Could not connect to {}: {}", uri, lastError);
                 scheduleReconnect();
                 return;
@@ -286,6 +286,28 @@ public final class WsConnection {
         if (f != null) {
             f.cancel(false);
         }
+    }
+
+    /** Turns a failed connect into a readable reason. The JDK reports some as bare exception names. */
+    private String connectErrorMessage(Throwable error) {
+        Throwable root = error;
+        while (root.getCause() != null) {
+            root = root.getCause();
+        }
+        String where = uri.getHost() + (uri.getPort() > 0 ? ":" + uri.getPort() : "");
+        if (root instanceof java.nio.channels.ClosedChannelException || root instanceof java.net.ConnectException) {
+            return "Could not connect to " + where + " (refused, or nothing is listening there)";
+        }
+        if (root instanceof java.net.UnknownHostException) {
+            return "Unknown host " + uri.getHost();
+        }
+        if (root instanceof java.net.http.HttpTimeoutException) {
+            return "Timed out connecting to " + where;
+        }
+        if (root instanceof java.net.http.WebSocketHandshakeException hs) {
+            return "The server refused the WebSocket handshake (HTTP " + hs.getResponse().statusCode() + ")";
+        }
+        return rootMessage(error);
     }
 
     private static String rootMessage(Throwable t) {

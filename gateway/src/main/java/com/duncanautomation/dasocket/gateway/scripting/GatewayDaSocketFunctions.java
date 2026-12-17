@@ -25,8 +25,6 @@ import com.duncanautomation.dasocket.scripting.DaSocketFunctions;
 public final class GatewayDaSocketFunctions implements DaSocketFunctions {
 
     static final int INBOX_LIMIT = 1000;
-    /** How long open() waits for the connection before returning its state. */
-    static final long OPEN_WAIT_MS = 5_000;
     /** How long send() waits for a connecting socket to open, and then for the send to finish. */
     private static final long SEND_TIMEOUT_SEC = 10;
 
@@ -47,10 +45,12 @@ public final class GatewayDaSocketFunctions implements DaSocketFunctions {
     /**
      * Opens a connection, or reuses one a script already opened with that name:
      * same settings: keeps it as is (unread messages stay); different settings: closes it and
-     * opens a new one. A name used by an Event Streams source is refused.
+     * opens a new one. A name used by an Event Streams source is refused. Then waits up to
+     * timeoutMs: returns "OPEN", or closes the connection and returns "FAILED: reason".
      */
     @Override
-    public String open(String connectionName, String url, String headers, String sendOnOpen) {
+    public String open(String connectionName, String url, String headers, String sendOnOpen, int timeoutMs) {
+        int waitMs = Math.min(Math.max(timeoutMs, 1), MAX_OPEN_TIMEOUT_MS);
         String name = requireName(connectionName);
         String cleanUrl = url == null ? "" : url.trim();
         String cleanHeaders = headers == null ? "" : headers;
@@ -75,6 +75,11 @@ public final class GatewayDaSocketFunctions implements DaSocketFunctions {
                     WebSocketSourceConfig.DEFAULT_RECONNECT_MAX_MS,
                     WebSocketSourceConfig.DEFAULT_PING_INTERVAL_SEC);
                 var inbox = new LinkedBlockingDeque<String>(INBOX_LIMIT);
+                try {
+                    ConnectionManager.parseUri(cleanUrl);
+                } catch (IllegalArgumentException e) {
+                    return "FAILED: " + e.getMessage();
+                }
                 connection = connections.open(name, config, (c, message) -> {
                     if (message.isText()) {
                         // Full: drop the oldest message to make room.
@@ -86,8 +91,17 @@ public final class GatewayDaSocketFunctions implements DaSocketFunctions {
                 opened.put(name, new ScriptConnection(cleanUrl, cleanHeaders, cleanSendOnOpen, inbox));
             }
         }
-        awaitOpen(connection, OPEN_WAIT_MS);
-        return connection.getState().name();
+        if (awaitOpen(connection, waitMs)) {
+            return "OPEN";
+        }
+        String error = connection.getLastError();
+        synchronized (this) {
+            // Only remove it if a newer open() hasn't replaced it meanwhile.
+            if (connections.get(name).orElse(null) == connection) {
+                close(name);
+            }
+        }
+        return "FAILED: " + (error != null ? error : "did not connect within " + waitMs + " ms");
     }
 
     @Override

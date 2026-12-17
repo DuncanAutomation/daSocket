@@ -31,7 +31,8 @@ public class DesignerHook extends AbstractDesignerModuleHook {
     public void initializeScriptManager(ScriptManager manager) {
         super.initializeScriptManager(manager);
         DaSocketFunctions gateway = GatewayConnection.getRpcInterface(
-            ProtoRpcSerializer.DEFAULT_INSTANCE, DaSocketModule.MODULE_ID, DaSocketFunctions.class);
+            ProtoRpcSerializer.DEFAULT_INSTANCE, DaSocketModule.MODULE_ID, DaSocketFunctions.class,
+            DaSocketFunctions.MAX_OPEN_TIMEOUT_MS + 15_000); // longer than the longest open() wait
         manager.addScriptModule("system.dasocket", new DaSocketScriptModule(gateway),
             new PropertiesFileDocProvider());
     }

@@ -22,6 +22,7 @@ public class DaSocketScriptModule {
     }
 
     private static final int DEFAULT_READ_MAX = 100;
+    private static final int DEFAULT_OPEN_TIMEOUT_MS = 5_000;
 
     private final DaSocketFunctions functions;
 
@@ -37,7 +38,14 @@ public class DaSocketScriptModule {
     @JythonElement(docBundlePrefix = "DaSocketScriptModule")
     public String open(@ScriptArg("connectionName") String connectionName,
                        @ScriptArg("url") String url) {
-        return functions.open(connectionName, url, "", "");
+        return functions.open(connectionName, url, "", "", DEFAULT_OPEN_TIMEOUT_MS);
+    }
+
+    @JythonElement(docBundlePrefix = "DaSocketScriptModule")
+    public String open(@ScriptArg("connectionName") String connectionName,
+                       @ScriptArg("url") String url,
+                       @ScriptArg("timeoutMs") int timeoutMs) {
+        return functions.open(connectionName, url, "", "", timeoutMs);
     }
 
     @JythonElement(docBundlePrefix = "DaSocketScriptModule")
@@ -45,7 +53,16 @@ public class DaSocketScriptModule {
                        @ScriptArg("url") String url,
                        @ScriptArg("headers") String headers,
                        @ScriptArg("sendOnOpen") String sendOnOpen) {
-        return functions.open(connectionName, url, headers == null ? "" : headers, sendOnOpen == null ? "" : sendOnOpen);
+        return functions.open(connectionName, url, headers, sendOnOpen, DEFAULT_OPEN_TIMEOUT_MS);
+    }
+
+    @JythonElement(docBundlePrefix = "DaSocketScriptModule")
+    public String open(@ScriptArg("connectionName") String connectionName,
+                       @ScriptArg("url") String url,
+                       @ScriptArg("headers") String headers,
+                       @ScriptArg("sendOnOpen") String sendOnOpen,
+                       @ScriptArg("timeoutMs") int timeoutMs) {
+        return functions.open(connectionName, url, headers, sendOnOpen, timeoutMs);
     }
 
     @JythonElement(docBundlePrefix = "DaSocketScriptModule")
