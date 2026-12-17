@@ -57,9 +57,31 @@ ignitionModule {
     // Free module: runs without a license (no 2-hour trial timer).
     freeModule.set(true)
 
+    // The MIT license text the gateway shows when someone installs the module. It is made from the
+    // LICENSE file at the repo root by the licenseHtml task below, so there is only one copy to edit.
+    license.set("build/license/license.html")
+
     // Signing: the module is signed only when signing settings are found (see README, "Signing the module").
     // They live outside this repo, normally in ~/.gradle/gradle.properties, so keystores and passwords never
     // reach git. Without them the build still makes daSocket.unsigned.modl, which installs only on a
     // gateway that allows unsigned modules.
     skipModlSigning.set(!providers.gradleProperty("ignition.signing.keystoreFile").isPresent)
 }
+
+// Turns the plain-text LICENSE into license.html, the format the gateway's install screen shows.
+val licenseHtml by tasks.registering {
+    val source = layout.projectDirectory.file("LICENSE")
+    val target = layout.projectDirectory.file("build/license/license.html")
+    inputs.file(source)
+    outputs.file(target)
+    doLast {
+        val text = source.asFile.readText()
+            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        target.asFile.parentFile.mkdirs()
+        target.asFile.writeText("<html><body><pre>\n$text</pre></body></html>\n")
+    }
+}
+
+// The module packaging tasks read license.html, so make sure it exists first.
+tasks.withType<io.ia.sdk.gradle.modl.task.WriteModuleXml>().configureEach { dependsOn(licenseHtml) }
+tasks.withType<io.ia.sdk.gradle.modl.task.AssembleModuleStructure>().configureEach { dependsOn(licenseHtml) }

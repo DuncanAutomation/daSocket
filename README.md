@@ -85,3 +85,7 @@ source opens one today. The script functions work on connections that are alread
 
 The script functions are gateway-scoped, so the Designer's Script Console can't see them yet.
 Supporting it would take an RPC call from the Designer to the Gateway.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The build copies the same text into the module, so the gateway shows it at install.
