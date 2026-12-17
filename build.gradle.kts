@@ -23,15 +23,17 @@ ignitionModule {
     name.set("daSocket")
     id.set("com.duncanautomation.dasocket")
     moduleVersion.set("${project.version}")
-    moduleDescription.set("WebSocket client for Ignition: an Event Streams source with automatic reconnect, plus system.dasocket scripting functions.")
+    moduleDescription.set("WebSocket client for Ignition: system.dasocket scripting functions with automatic reconnect, plus an Event Streams source when Event Streams is installed.")
     requiredIgnitionVersion.set("8.3.0")
     requiredFrameworkVersion.set("8")
 
-    // We plug into the Event Streams module in both the Gateway and the Designer.
+    // Event Streams is optional. When it is installed, daSocket loads after it and adds a "WebSocket"
+    // source to it (Gateway and Designer). When it is missing, daSocket still installs and the
+    // system.dasocket scripting functions work; only the Event Streams source is skipped.
     moduleDependencySpecs {
         register("com.inductiveautomation.eventstream") {
             scope = "GD"
-            required = true
+            required = false
         }
     }
 
@@ -52,9 +54,34 @@ ignitionModule {
         )
     )
 
-    // Unsigned modules install on a gateway started in developer mode. Sign before production use.
     // Free module: runs without a license (no 2-hour trial timer).
     freeModule.set(true)
 
-    skipModlSigning.set(true)
+    // The MIT license text the gateway shows when someone installs the module. It is made from the
+    // LICENSE file at the repo root by the licenseHtml task below, so there is only one copy to edit.
+    license.set("build/license/license.html")
+
+    // Signing: the module is signed only when signing settings are found (see README, "Signing the module").
+    // They live outside this repo, normally in ~/.gradle/gradle.properties, so keystores and passwords never
+    // reach git. Without them the build still makes daSocket.unsigned.modl, which installs only on a
+    // gateway that allows unsigned modules.
+    skipModlSigning.set(!providers.gradleProperty("ignition.signing.keystoreFile").isPresent)
 }
+
+// Turns the plain-text LICENSE into license.html, the format the gateway's install screen shows.
+val licenseHtml by tasks.registering {
+    val source = layout.projectDirectory.file("LICENSE")
+    val target = layout.projectDirectory.file("build/license/license.html")
+    inputs.file(source)
+    outputs.file(target)
+    doLast {
+        val text = source.asFile.readText()
+            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        target.asFile.parentFile.mkdirs()
+        target.asFile.writeText("<html><body><pre>\n$text</pre></body></html>\n")
+    }
+}
+
+// The module packaging tasks read license.html, so make sure it exists first.
+tasks.withType<io.ia.sdk.gradle.modl.task.WriteModuleXml>().configureEach { dependsOn(licenseHtml) }
+tasks.withType<io.ia.sdk.gradle.modl.task.AssembleModuleStructure>().configureEach { dependsOn(licenseHtml) }

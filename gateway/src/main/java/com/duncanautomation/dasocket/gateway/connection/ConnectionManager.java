@@ -47,7 +47,7 @@ public final class ConnectionManager {
 
         if (connections.putIfAbsent(name, connection) != null) {
             throw new IllegalStateException("A daSocket connection named '" + name + "' already exists. "
-                + "Give each WebSocket source its own connection name.");
+                + "Close it first, or use a different connection name.");
         }
         connection.start();
         return connection;
@@ -77,7 +77,8 @@ public final class ConnectionManager {
         logger.info("All daSocket connections closed");
     }
 
-    static URI parseUri(String url) {
+    /** Checks that url is a usable ws:// or wss:// address. */
+    public static URI parseUri(String url) {
         URI uri;
         try {
             uri = URI.create(url == null ? "" : url.trim());
