@@ -39,3 +39,6 @@ gradle.properties
 *.p12
 *.pfx
 *.keystore
+
+### Jython (created when Jython runs in this folder) ###
+.jython_cache/

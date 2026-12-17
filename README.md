@@ -13,21 +13,31 @@ daSocket installs on any Ignition 8.3 gateway. Event Streams is optional: the We
 appears only when the Event Streams module is installed. Without it, the gateway log says the source
 is off, and the script functions still load.
 
-- **A "WebSocket" source for Event Streams (needs the Event Streams module).** Each source holds one connection open while its stream runs.
-  It reconnects with exponential backoff and pings to keep the socket alive. Every message it receives
-  goes into the stream: text frames as a `String` and binary frames as a `byte[]`. The metadata carries
-  `connectionName`, `url`, `messageType` and `receivedAt`.
-- **`system.dasocket` script functions (Gateway and Designer scope):** `hello()`,
-  `open(name, url[, headers, sendOnOpen][, timeoutMs])`, `close(name)`, `send(name, message)`, `sendBinary(name, data)`,
-  `readMessages(name[, max])`, `getStatus(name)`, `getLastError(name)`, `getConnectionNames()` and
-  `reconnect(name)`. Connections always live on the Gateway. In the Designer, each call is forwarded
-  to the Gateway over RPC, so the Script Console and autocomplete see the same functions.
-  A connection made with `open()` keeps its received text messages (up to 1000) until
-  `readMessages()` takes them. `open()` waits for the connection (5 s by default, up to 60 s) and
-  returns `"OPEN"`, or `"FAILED: <reason>"` after closing the failed connection so you can simply try
-  again. Calling `open()` with a name that is already open with the same settings keeps that
-  connection; with new settings it replaces it. `send()` waits up to 10 s for a connection that is
-  reconnecting.
+- **`system.dasocket` script functions, in Gateway and Designer scope.** Connections always live on
+  the Gateway and reconnect by themselves with exponential backoff. In the Designer, each call is
+  forwarded to the Gateway over RPC, so the Script Console and autocomplete see the same functions.
+- **A "WebSocket" source for Event Streams (needs the Event Streams module).** Each source holds one
+  connection open while its stream runs. Every message it receives goes into the stream: text frames as
+  a `String` and binary frames as a `byte[]`. The metadata carries `connectionName`, `url`,
+  `messageType` and `receivedAt`.
+
+### Script functions
+
+| Function | What it does |
+|----------|--------------|
+| `hello()` | Returns `"Hello World"`. A quick check that the module is loaded. |
+| `open(name, url[, headers, sendOnOpen][, timeoutMs])` | Opens a connection and waits for it (5 s by default, up to 60 s). Returns `"OPEN"`, or `"FAILED: <reason>"` after removing the failed connection, so you can just try again. Same name and settings keeps the existing connection; new settings replace it. |
+| `close(name)` | Closes and removes a connection. |
+| `send(name, message)` / `sendBinary(name, data)` | Sends a message. Waits up to 10 s if the connection is reconnecting. |
+| `readMessages(name[, max])` | Takes up to `max` (default 100) received text messages, oldest first. Up to 1000 are kept per connection opened with `open()`. |
+| `getStatus(name)` | `CONNECTING`, `OPEN`, `RECONNECTING` or `CLOSED`. |
+| `getLastError(name)` | The last connection error, or `None`. |
+| `getConnectionNames()` | All connection names on the Gateway. |
+| `reconnect(name)` | Drops the connection and connects again right away. |
+
+`headers` is one `Name: value` per line; `sendOnOpen` is text sent every time the connection opens (use
+`""` for either when not needed). An Event Streams source's connection works with `send()`, `getStatus()`
+and the others, but its messages go to the stream, not to `readMessages()`.
 
 ## Layout
 
@@ -35,7 +45,9 @@ is off, and the script functions still load.
 |-------------|--------------------|--------------------------------------------------------------|
 | `common/`   | Gateway + Designer | Module ids, saved settings, `system.dasocket` definitions    |
 | `gateway/`  | Gateway            | Connection code, Event Streams source, real script functions |
-| `designer/` | Designer           | The settings panel shown in the Event Streams editor         |
+| `designer/` | Designer           | Registers `system.dasocket` (via RPC) and the Event Streams settings panel |
+| `jython/`   | (your project)     | `daSocketTest.py`, a self-test for a Project Library script  |
+| `tools/`    | (your PC)          | `setup-signing.ps1`, first-time signing setup                |
 
 ## Build
 
@@ -84,7 +96,8 @@ certificate from a certificate authority instead.
 1. Install `build/daSocket.modl` from the Modules page of the gateway web interface.
    Accept the certificate when asked. To use the unsigned module
    instead, start the gateway with `-Dignition.allowunsignedmodules=true` in the wrapper JVM args.
-2. Restart the gateway if it does not load the module right away.
+2. Restart the gateway if it does not load the module right away, and reopen the Designer so it picks
+   up `system.dasocket`.
 3. In the Designer, open **Tools > Script Console** and run:
 
    ```python
@@ -98,8 +111,6 @@ certificate from a certificate authority instead.
    ```
 
 4. If Event Streams is installed, you can also create an Event Stream and pick the **WebSocket** source.
-   Its connection name works with `send()`, `getStatus()` and the other functions. Its messages go to the
-   stream, not to `readMessages()`.
 
 ### Self-test script
 
