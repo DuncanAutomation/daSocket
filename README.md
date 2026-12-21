@@ -50,6 +50,7 @@ and the others, but its messages go to the stream, not to `readMessages()`.
 | `designer/` | Designer           | Registers `system.dasocket` (via RPC) and the Event Streams settings panel |
 | `jython/`   | (your project)     | `daSocketTest.py`, a self-test for a Project Library script  |
 | `tools/`    | (your PC)          | `setup-signing.ps1`, first-time signing setup                |
+| `docs/`     | (reading)          | `acceptance-test-plan.md`, the module acceptance tests       |
 
 ## Build
 
