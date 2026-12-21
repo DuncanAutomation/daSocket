@@ -44,6 +44,8 @@ public final class WsConnection {
     }
 
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
+    private static final java.util.regex.Pattern HTTP_STATUS =
+        java.util.regex.Pattern.compile("Unexpected HTTP response status code (\\d{3})");
 
     private final Logger logger;
     private final String name;
@@ -298,7 +300,8 @@ public final class WsConnection {
         if (root instanceof java.nio.channels.ClosedChannelException || root instanceof java.net.ConnectException) {
             return "Could not connect to " + where + " (refused, or nothing is listening there)";
         }
-        if (root instanceof java.net.UnknownHostException) {
+        if (root instanceof java.net.UnknownHostException
+            || root instanceof java.nio.channels.UnresolvedAddressException) {
             return "Unknown host " + uri.getHost();
         }
         if (root instanceof java.net.http.HttpTimeoutException) {
@@ -306,6 +309,12 @@ public final class WsConnection {
         }
         if (root instanceof java.net.http.WebSocketHandshakeException hs) {
             return "The server refused the WebSocket handshake (HTTP " + hs.getResponse().statusCode() + ")";
+        }
+        // The JDK reports some handshake refusals (such as a 404 for a wrong path) with an internal
+        // exception class, so recognise it by its message instead.
+        java.util.regex.Matcher status = HTTP_STATUS.matcher(String.valueOf(root.getMessage()));
+        if (status.find()) {
+            return "The server refused the WebSocket handshake (HTTP " + status.group(1) + ")";
         }
         return rootMessage(error);
     }

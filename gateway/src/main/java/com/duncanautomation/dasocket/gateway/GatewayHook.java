@@ -70,6 +70,12 @@ public class GatewayHook extends AbstractGatewayModuleHook {
         return true;
     }
 
+    /** Lets the module install and run on Ignition Maker Edition gateways. */
+    @Override
+    public boolean isMakerEditionCompatible() {
+        return true;
+    }
+
     private static boolean eventStreamsAvailable(GatewayContext context) {
         var module = context.getModuleManager().getModule(DaSocketModule.EVENT_STREAM_MODULE_ID);
         return module != null
