@@ -2,6 +2,8 @@
 
 Duncan Automation's WebSocket client module for Ignition 8.3.
 
+**[Get The Docs Here](https://github.com/DuncanAutomation/daSocket/wiki)**
+
 It fixes the problem from the forum thread
 [Ignition as WebSocket client](https://forum.inductiveautomation.com/t/ignition-as-websocket-client/112935).
 A Jython script can open a WebSocket, but it keeps no handle on the socket and doesn't reconnect.
