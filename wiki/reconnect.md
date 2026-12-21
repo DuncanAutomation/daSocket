@@ -1,0 +1,55 @@
+# system.dasocket.reconnect
+
+$\color{Green}\textbf{Event Streams module: NOT required}$
+
+***
+
+$\color{Orange}\Large{\textbf{Description}}$
+
+Drops the connection and connects again right away, without waiting for the reconnect delay. `sendOnOpen` (if set) is sent again once it opens.
+
+***
+
+$\color{Orange}\Large{\textbf{Syntax}}$
+
+```system.dasocket.reconnect(connectionName)```
+
+***
+
+$\color{Orange}\Large{\textbf{Parameters}}$
+
+|Type      |Parameter       |Description |
+| -------- | -------------- | ---------- |
+| String   | connectionName | The name the connection was opened with. |
+
+***
+
+$\color{Orange}\Large{\textbf{Returns}}$
+
+**None** - Returns right away; it does not wait for the new connection. Use [getStatus](./getStatus) to see when it is `OPEN`.
+
+***
+
+$\color{Orange}\Large{\textbf{Scope}}$
+
+Gateway, Designer
+
+Connections always live on the Gateway. In the Designer (Script Console, Designer scripts) the call is forwarded to the Gateway over RPC, so both scopes see the same connections. Perspective scripts run on the Gateway, so they can use it too. Vision Clients are not supported.
+
+***
+
+$\color{Orange}\Large{\textbf{Notes}}$
+
+Throws an error if there is no connection with that name.
+
+***
+
+$\color{Orange}\Large{\textbf{Code Examples}}$
+
+```python
+system.dasocket.reconnect("feed")
+```
+
+***
+
+[Back to Home](./Home)
