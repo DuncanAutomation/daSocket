@@ -1,0 +1,8 @@
+{
+  "pages": {
+    "/": {
+      "title": "daSocket tests",
+      "viewPath": "daSocketTests"
+    }
+  }
+}

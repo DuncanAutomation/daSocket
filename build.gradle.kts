@@ -100,3 +100,13 @@ tasks.withType<io.ia.sdk.gradle.modl.task.AssembleModuleStructure>().configureEa
     val contentDir = moduleContentDir
     doFirst { delete(contentDir) }
 }
+
+// Packs the acceptance test project (test-project/daSocketTests) into a zip that a gateway can import:
+// Platform > System > Projects > Import Project. Run: gradlew testProjectZip
+tasks.register<Zip>("testProjectZip") {
+    from("test-project/daSocketTests")
+    archiveFileName.set("daSocketTests.zip")
+    destinationDirectory.set(layout.projectDirectory.dir("test-project"))
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}

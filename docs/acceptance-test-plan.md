@@ -12,6 +12,11 @@ How to use this file: work through the sections in order. Tick a box when a step
 something fails, write what you saw in the **Notes** line of that test and in the [findings log](#7-findings-log)
 at the bottom. A failed test is useful: it becomes an issue or a fix.
 
+**Test project:** most of these tests can be run from buttons on one Perspective page. Import
+[`test-project/daSocketTests.zip`](../test-project/daSocketTests.zip) into the gateway; see
+[test-project/README.md](../test-project/README.md). The manual steps below are still the reference for
+what each test checks, and for the Designer-scope tests (B2, C4, G1, G3), which the page can't do.
+
 ---
 
 ## 1. Test environment
@@ -444,18 +449,20 @@ Uses HA ping/pong to fill the inbox, so no extra software is needed.
 ### I. Module restart, reinstall and gateway restart
 
 Before this section, write down the daSocket threads: **Status > Diagnostics > Threads**, filter `dasocket`.
-Expected: `dasocket-scheduler-1` plus a few `dasocket-io-N`.
+Expected: `dasocket-scheduler-1` plus a few `dasocket-io-N` (none at all until the first connection opens).
 
-#### I1. Module restart closes everything
-- Steps: open `ha` and `echo`. Gateway > Modules > daSocket > **Restart**. Then in the Designer:
+#### I1. Gateway restart closes everything
+- Steps: open `ha` and `echo`. Restart the gateway. (On 8.3 there is no per-module restart: disabling or
+  enabling a module only takes effect after a gateway restart.) Then in the Designer:
   `print system.dasocket.getConnectionNames()` and `print system.dasocket.hello()`.
-- Pass: the log says "All daSocket connections closed"; the list is `[]`; `hello()` still works in the
-  open Designer; Home Assistant shows the client disconnected.
+- Pass: the log says "All daSocket connections closed" during shutdown; the list is `[]` afterwards;
+  `hello()` works; Home Assistant shows the client disconnected and the gateway does not reconnect it.
 - [ ] Pass  [ ] Fail  Notes:
 
 #### I2. No thread leak (the forum problem)
-- Steps: repeat open `ha` + module restart **3 times**. Check the thread list after each restart.
-- Pass: the number of `dasocket-*` threads does not grow from one restart to the next.
+- Steps: repeat open `ha` + gateway restart (or module upgrade, I3) **3 times**. After each, open one
+  connection (the module's threads start with the first connection) and check the thread list.
+- Pass: exactly one `dasocket-scheduler` thread every time, and the `dasocket-io` count does not grow.
 - [ ] Pass  [ ] Fail  Threads after restart 1/2/3: ___ / ___ / ___  Notes:
 
 #### I3. Reinstall / upgrade
@@ -464,9 +471,8 @@ Expected: `dasocket-scheduler-1` plus a few `dasocket-io-N`.
 - Pass: no certificate prompt (same signing certificate); new version shown; both tests pass.
 - [ ] Pass  [ ] Fail  Notes:
 
-#### I4. Gateway restart
-- Steps: with `ha` open, restart the gateway service (gateway page > Platform > Overview, or the OS service).
-  Reconnect the Designer, run A2 and C1.
+#### I4. Connections are not restored after a restart
+- Steps: after I1, reconnect the Designer, run A2 and C1.
 - Pass: no connections after restart (open() connections are not saved, by design); C1 passes.
 - [ ] Pass  [ ] Fail  Notes:
 
