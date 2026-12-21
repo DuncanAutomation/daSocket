@@ -71,10 +71,6 @@ The view `daSocketTests` only has buttons and bindings: each button calls
 
 The project was imported into a fresh Ignition 8.3.11 gateway (Docker) with this module installed and run
 against a stand-in Home Assistant (same login, ping and subscribe messages) and a local echo server. Every
-case passed except **D1**, which found two unclear error messages from the module:
-
-- A wrong path (HTTP 404) gives `CheckFailedException: Unexpected HTTP response status code 404` instead of
-  "The server refused the WebSocket handshake (HTTP 404)".
-- An unknown host name gives `UnresolvedAddressException` instead of "Unknown host ...".
-
-D5 (power pulled) could not be simulated there; it needs the real Pi.
+case passed. The first run found two unclear error messages in D1 (a 404 handshake and an unknown host),
+which the module now reports as "The server refused the WebSocket handshake (HTTP 404)" and
+"Unknown host ...". D5 (power pulled) could not be simulated there; it needs the real Pi.
