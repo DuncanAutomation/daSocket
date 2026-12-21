@@ -1,0 +1,1927 @@
+{
+  "custom": {
+    "haUrl": "ws://192.168.1.20:8123/api/websocket",
+    "token": "",
+    "tokenFile": "",
+    "echoUrl": "wss://ws.postman-echo.com/raw",
+    "deadUrl": "ws://192.168.1.250:8123/",
+    "lastMessage": ""
+  },
+  "propConfig": {
+    "custom.token": {
+      "persistent": false
+    },
+    "custom.lastMessage": {
+      "persistent": false
+    }
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1800,
+      "width": 1300
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "12px",
+        "overflowY": "auto"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "daSocket acceptance tests",
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "bold"
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_2"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Every test runs on the Gateway (Gateway scope). IDs match docs/acceptance-test-plan.md. For Designer scope, run dasocketAT.runner.runNow('C1', {...}) in the Script Console.",
+          "style": {
+            "fontSize": "13px"
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_3"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Settings",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_19"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex_6"
+            },
+            "position": {
+              "basis": "320px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_5"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Home Assistant URL",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.text-field",
+                "meta": {
+                  "name": "Field_4"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": "ws://192.168.1.20:8123/api/websocket"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.haUrl"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex_9"
+            },
+            "position": {
+              "basis": "260px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_8"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "HA token (never saved)",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.password-field",
+                "meta": {
+                  "name": "Field_7"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": ""
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.token"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex_12"
+            },
+            "position": {
+              "basis": "260px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_11"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "...or token file on the gateway machine",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.text-field",
+                "meta": {
+                  "name": "Field_10"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": "/home/ignition/ha-token.txt"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.tokenFile"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex_15"
+            },
+            "position": {
+              "basis": "260px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_14"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Echo server URL",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.text-field",
+                "meta": {
+                  "name": "Field_13"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": ""
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.echoUrl"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex_18"
+            },
+            "position": {
+              "basis": "260px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_17"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Unused address (for timeouts)",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.text-field",
+                "meta": {
+                  "name": "Field_16"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": "ws://192.168.1.250:8123/"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.deadUrl"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_24"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_20"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Stop running test",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.runner.stop()"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_21"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Check now (snapshot)",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.runner.snapshot()"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_22"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Close all connections",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.runner.closeAll()"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_23"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Clear results",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.runner.clearResults()"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_27"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "nowrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label_25"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontWeight": "bold",
+                "margin": "4px"
+              }
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "now(1000)"
+                  },
+                  "transforms": [
+                    {
+                      "type": "script",
+                      "code": "\treturn dasocketAT.runner.statusText()"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label_26"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "margin": "4px",
+                "color": "#555"
+              }
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.lastMessage"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_28"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "A. Basics",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_31"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_29"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "A1  hello()",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"A1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_30"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "A2  No connections at start",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"A2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_32"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "B. Echo server",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_35"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_33"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "B1  Echo: open, send, echo, close",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"B1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_34"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "B3  sendBinary",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"B3\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_36"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "C. Home Assistant login",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_41"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_37"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "C1  HA connect and login",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"C1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_38"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "C2  HA ping / pong",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"C2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_39"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "C3  HA subscribe_events",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"C3\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_40"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "C5  HA bad token",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"C5\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_42"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "D. Unreachable, restarts, reconnect",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_50"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_43"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D1  Bad URLs give readable errors",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_44"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D2  HA unreachable on open",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_45"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D3  HA restart: reconnects by itself",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D3\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_46"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D4  Pi reboot: reconnects by itself",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D4\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_47"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D5  Pi power pulled: detect + recover",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D5\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_48"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D6  reconnect()",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D6\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_49"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "D7  send() errors",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"D7\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_51"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "E. open() timeouts (unused address)",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_58"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_52"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "E1  open() default timeout (5 s)",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"E1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_53"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "E2  open() timeout 2000",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"E2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_54"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "E3  open() timeout 15000",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"E3\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_55"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "E4  open() timeout 120000 capped at 60 s",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"E4\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_56"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "E5  open() timeout 0 and -5",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"E5\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_57"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "E6  open() returns early when it connects",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"E6\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_59"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "F. open() on a name already open",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_63"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_60"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "F1  open() same settings keeps connection",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"F1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_61"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "F2  open() new settings replaces it",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"F2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_62"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "F4  close() twice / unknown name",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"F4\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_64"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "G. Errors",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_66"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_65"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "G2  Errors are readable",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"G2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_67"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "H. 1000-message inbox",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_70"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_68"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "H1  Inbox keeps the newest 1000",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"H1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_69"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "H2  readMessages max argument",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"H2\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_71"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "I. Module restart / reinstall / gateway restart",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Flex_74"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_72"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "I0  Module restart: prepare",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"I0\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_73"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "I1  Module restart: check after",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.lastMessage = dasocketAT.runner.start(\"I1\", self.view.custom)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_75"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Results",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.display.table",
+        "meta": {
+          "name": "Results"
+        },
+        "position": {
+          "basis": "620px",
+          "shrink": 0
+        },
+        "props": {
+          "columns": [
+            {
+              "field": "id",
+              "header": {
+                "title": "ID"
+              },
+              "width": 50,
+              "strictWidth": true,
+              "visible": true,
+              "sortable": false,
+              "justify": "left",
+              "align": "center",
+              "render": "auto"
+            },
+            {
+              "field": "test",
+              "header": {
+                "title": "Test"
+              },
+              "width": 280,
+              "strictWidth": true,
+              "visible": true,
+              "sortable": false,
+              "justify": "left",
+              "align": "center",
+              "render": "auto"
+            },
+            {
+              "field": "result",
+              "header": {
+                "title": "Result"
+              },
+              "width": 80,
+              "strictWidth": true,
+              "visible": true,
+              "sortable": false,
+              "justify": "left",
+              "align": "center",
+              "render": "auto"
+            },
+            {
+              "field": "seconds",
+              "header": {
+                "title": "Seconds"
+              },
+              "width": 70,
+              "strictWidth": true,
+              "visible": true,
+              "sortable": false,
+              "justify": "left",
+              "align": "center",
+              "render": "auto"
+            },
+            {
+              "field": "finished",
+              "header": {
+                "title": "Finished"
+              },
+              "width": 80,
+              "strictWidth": true,
+              "visible": true,
+              "sortable": false,
+              "justify": "left",
+              "align": "center",
+              "render": "auto"
+            },
+            {
+              "field": "detail",
+              "header": {
+                "title": "Last line / summary"
+              },
+              "width": 500,
+              "strictWidth": false,
+              "visible": true,
+              "sortable": false,
+              "justify": "left",
+              "align": "center",
+              "render": "auto"
+            }
+          ],
+          "pager": {
+            "top": false,
+            "bottom": false
+          },
+          "rows": {
+            "height": 28
+          },
+          "virtualized": false
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "now(1000)"
+              },
+              "transforms": [
+                {
+                  "type": "script",
+                  "code": "\treturn dasocketAT.runner.resultsTable()"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label_76"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Log (newest at the bottom)",
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "marginTop": "10px"
+          }
+        }
+      },
+      {
+        "type": "ia.display.markdown",
+        "meta": {
+          "name": "Log"
+        },
+        "position": {
+          "basis": "420px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "overflow": "auto",
+            "fontSize": "12px",
+            "border": "1px solid #ccc",
+            "padding": "4px"
+          }
+        },
+        "propConfig": {
+          "props.source": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "now(1000)"
+              },
+              "transforms": [
+                {
+                  "type": "script",
+                  "code": "\treturn dasocketAT.runner.logText()"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}
