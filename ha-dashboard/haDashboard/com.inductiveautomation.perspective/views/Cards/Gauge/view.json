@@ -1,0 +1,213 @@
+{
+  "custom": {
+    "gauge": {
+      "text": "",
+      "color": "#43a047",
+      "dash": "125.664",
+      "offset": "125.664",
+      "textY": -4,
+      "textStyle": {
+        "fontSize": "16px"
+      }
+    }
+  },
+  "params": {
+    "entity": "sensor.0xa4c138df52626d03_temperature",
+    "name": "Name",
+    "green": 26,
+    "yellow": 30,
+    "red": 32
+  },
+  "propConfig": {
+    "params.entity": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.green": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.yellow": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.red": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "custom.gauge": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "runScript(\"haDash.cards.gauge\", 250, {view.params.entity}, {view.params.green}, {view.params.yellow}, {view.params.red})"
+        }
+      },
+      "persistent": false
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 207,
+      "height": 228
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "ha-card ha-gauge"
+      },
+      "justify": "center",
+      "alignItems": "center"
+    },
+    "children": [
+      {
+        "type": "ia.shapes.svg",
+        "version": 0,
+        "meta": {
+          "name": "Dial"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "viewBox": "-50 -50 100 58.5",
+          "elements": [
+            {
+              "type": "path",
+              "name": "track",
+              "d": "M -40 0 A 40 40 0 0 1 40 0",
+              "fill": {
+                "paint": "none"
+              },
+              "stroke": {
+                "paint": "#111111",
+                "width": 12
+              }
+            },
+            {
+              "type": "path",
+              "name": "value",
+              "d": "M -40 0 A 40 40 0 0 1 40 0",
+              "fill": {
+                "paint": "none"
+              },
+              "stroke": {
+                "paint": "#43a047",
+                "width": 12,
+                "dasharray": "125.664",
+                "dashoffset": "125.664"
+              },
+              "style": {
+                "classes": "ha-arc"
+              }
+            },
+            {
+              "type": "text",
+              "name": "text",
+              "text": "",
+              "x": 0,
+              "y": -4,
+              "textAnchor": "middle",
+              "fill": {
+                "paint": "#e1e1e1"
+              },
+              "style": {
+                "fontSize": "16px"
+              }
+            }
+          ],
+          "style": {
+            "classes": "ha-dial"
+          }
+        },
+        "propConfig": {
+          "props.elements[1].stroke.paint": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.gauge.color"
+              }
+            }
+          },
+          "props.elements[1].stroke.dasharray": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.gauge.dash"
+              }
+            }
+          },
+          "props.elements[1].stroke.dashoffset": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.gauge.offset"
+              }
+            }
+          },
+          "props.elements[2].text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.gauge.text"
+              }
+            }
+          },
+          "props.elements[2].y": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.gauge.textY"
+              }
+            }
+          },
+          "props.elements[2].style": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.gauge.textStyle"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Name"
+        },
+        "position": {
+          "basis": "28px",
+          "shrink": 0
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "classes": "ha-gauge-name"
+          }
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.name"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

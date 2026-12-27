@@ -1,0 +1,76 @@
+/* Home Assistant's dark theme. Sizes and colors were measured on a real Home Assistant dashboard.
+   Perspective puts "psc-" in front of the class names used in the views. */
+
+.psc-ha-screen, .psc-ha-screen * { font-family: Roboto, "Noto Sans", sans-serif; }
+.psc-ha-screen { position: relative; background-color: #111111; color: #e1e1e1; }
+
+/* Header and tabs */
+.psc-ha-header.tab-menu { box-sizing: border-box; background-color: #1c1c1c; border-bottom: 1px solid rgba(225, 225, 225, 0.12); padding-left: 12px; }
+.psc-ha-tab { color: #e1e1e1; padding: 0 16px; gap: 8px; }
+.psc-ha-tab-text { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.psc-ha-header .menu-right { border: none; }
+.psc-ha-header .tab-menu-item { border-bottom: 2px solid transparent; }
+.psc-ha-header .tab-menu-item.psc-ha-tab-active { border-bottom-color: #e1e1e1; }
+.psc-ha-tab-inactive { opacity: 0.8; }
+.psc-ha-key { position: absolute; top: 8px; right: 12px; width: 40px; height: 40px; color: #e1e1e1; cursor: pointer; border-radius: 50%; }
+.psc-ha-key:hover { background-color: rgba(225, 225, 225, 0.1); }
+
+/* Page layout. Perspective gives every container its own scroll bars; here only the page scrolls. */
+.psc-ha-screen .flex-container { overflow: visible !important; }
+.psc-ha-screen .flex-container.psc-ha-page { overflow: auto !important; }
+.psc-ha-screen .flex-container.psc-ha-card, .psc-ha-screen .flex-container.psc-ha-switch { overflow: hidden !important; }
+.psc-ha-content.content-frame { border: none; }
+.psc-ha-page { background-color: #111111; overflow: auto; }
+.psc-ha-info-page { padding: 4px 8px 8px; gap: 8px; }
+.psc-ha-column, .psc-ha-gap { gap: 8px; }
+.psc-ha-info-page > .psc-ha-column { min-width: 300px; }
+.psc-ha-row-end { margin-bottom: 4px; }
+.psc-ha-section { width: 500px; max-width: 100%; padding-top: 24px; gap: 8px; }
+.psc-ha-section-heading { padding: 0 4px; gap: 8px; color: #e1e1e1; }
+.psc-ha-heading-text { font-size: 16px; color: #e1e1e1; }
+
+/* Cards */
+.psc-ha-card { background-color: #1c1c1c; border: 1px solid rgba(225, 225, 225, 0.12); border-radius: 12px; overflow: hidden; color: #e1e1e1; }
+.psc-ha-heading { padding: 0 9px; gap: 10px; }
+.psc-ha-badge { height: 36px; border-radius: 50%; }
+.psc-ha-badge-on { background-color: color-mix(in srgb, currentColor 20%, transparent); cursor: pointer; }
+.psc-ha-badge-on:hover { background-color: color-mix(in srgb, currentColor 35%, transparent); }
+.psc-ha-name { font-size: 14px; font-weight: 500; line-height: 22.4px; color: #e1e1e1; white-space: nowrap; }
+.psc-ha-state { font-size: 12px; line-height: 14.4px; color: #e1e1e1; white-space: nowrap; }
+.psc-ha-large .psc-ha-name { font-size: 20px; font-weight: 400; line-height: 32px; }
+.psc-ha-large .psc-ha-state { font-size: 20px; line-height: 24px; }
+
+/* Card features: trend graph, toggle and brightness bar */
+.psc-ha-trend { margin: 0 11px 11px; border-radius: 0 0 8px 8px; overflow: hidden; }
+.psc-ha-control { margin: 0 11px 11px; border-radius: 12px; overflow: hidden; cursor: pointer;
+  background-color: color-mix(in srgb, currentColor 20%, transparent); }
+.psc-ha-control:hover { background-color: color-mix(in srgb, currentColor 30%, transparent); }
+.psc-ha-disabled { opacity: 0.5; pointer-events: none; }
+.psc-ha-thumb { border-radius: 12px; background-color: currentColor; transition: transform 0.18s ease-in-out; }
+.psc-ha-switch-on .psc-ha-thumb { transform: translateX(100%); }
+.psc-ha-thumb .psc-ha-icon { color: #ffffff; }
+
+/* The Slider component drawn as a filled bar with a white handle. The bar runs 14px behind the slider's own
+   scale, so the handle stays inside it at 1 %. */
+.psc-ha-slider.ia-slider .slider { position: relative; height: 100%; width: calc(100% - 14px); margin: 0 0 0 14px; padding: 0; }
+.psc-ha-slider.ia-slider .slider-rail, .psc-ha-slider.ia-slider .slider-step { height: 100%; top: 0; background-color: transparent; }
+.psc-ha-slider.ia-slider .slider-track { height: 100%; top: 0; margin-left: -14px; padding-right: 14px; box-sizing: content-box;
+  background-color: currentColor; border-radius: 8px; }
+.psc-ha-slider.ia-slider .slider-handle { width: 4px; height: 50%; top: 25%; margin: 0 0 0 -9px; transform: none !important;
+  background-color: #ffffff; border: none; border-radius: 4px; box-shadow: none; }
+.psc-ha-slider-off.ia-slider .slider-track, .psc-ha-slider-off.ia-slider .slider-handle { opacity: 0; }
+
+/* Gauge and clock */
+.psc-ha-dial { width: calc(100% - 24px); max-width: 250px; }
+.psc-ha-dial path { transition: stroke-dashoffset 1s; }
+.psc-ha-gauge-name { font-size: 14px; color: #e1e1e1; text-align: center; white-space: nowrap; }
+.psc-ha-clock-time { font-size: 64px; font-weight: 500; line-height: 51px; }
+.psc-ha-clock-small { margin-left: 8px; gap: 4px; font-size: 24px; font-weight: 500; line-height: 21.6px; }
+.psc-ha-clock-second { opacity: 0.4; }
+.psc-ha-clock-ampm { opacity: 0.6; }
+
+/* Message at the bottom, and the token popup */
+.psc-ha-banner { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 12px 20px;
+  border-radius: 8px; background-color: #e1e1e1; color: #111111; font-size: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
+.psc-ha-popup { padding: 16px; gap: 12px; }
+.psc-ha-help { font-size: 14px; }

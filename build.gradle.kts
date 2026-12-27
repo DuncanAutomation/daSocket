@@ -110,3 +110,12 @@ tasks.register<Zip>("testProjectZip") {
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true
 }
+
+// Packs the Home Assistant dashboard project (ha-dashboard/haDashboard) the same way. Run: gradlew haDashboardZip
+tasks.register<Zip>("haDashboardZip") {
+    from("ha-dashboard/haDashboard")
+    archiveFileName.set("haDashboard.zip")
+    destinationDirectory.set(layout.projectDirectory.dir("ha-dashboard"))
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}

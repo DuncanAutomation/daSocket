@@ -52,6 +52,7 @@ and the others, but its messages go to the stream, not to `readMessages()`.
 | `tools/`    | (your PC)          | `setup-signing.ps1`, first-time signing setup                |
 | `docs/`     | (reading)          | `acceptance-test-plan.md`, the module acceptance tests       |
 | `test-project/` | (your gateway) | `daSocketTests.zip`, an importable project that runs the acceptance tests |
+| `ha-dashboard/` | (your gateway) | `haDashboard.zip`, an importable live copy of a Home Assistant dashboard |
 
 ## Build
 

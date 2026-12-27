@@ -1,0 +1,19 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "handleTimerEvent.py"
+  ],
+  "attributes": {
+    "delay": 250,
+    "fixedDelay": true,
+    "sharedThread": false,
+    "enabled": true,
+    "lastModification": {
+      "actor": "claude",
+      "timestamp": "2026-12-27T00:00:00Z"
+    }
+  }
+}
