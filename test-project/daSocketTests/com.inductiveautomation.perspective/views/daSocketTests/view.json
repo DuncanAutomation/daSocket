@@ -1567,6 +1567,84 @@
                     }
                   }
                 }
+              },
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_61"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "I. Gateway restart: I1, restart the gateway, I2",
+                  "style": {
+                    "fontSize": "15px",
+                    "fontWeight": "bold",
+                    "marginTop": "8px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.button",
+                "meta": {
+                  "name": "Button_62"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "I1  Step 1: before restart",
+                  "primary": true,
+                  "style": {
+                    "margin": "2px 0px",
+                    "justifyContent": "flex-start",
+                    "textAlign": "left"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tdasocketAT.runner.start(\"I1\", self.view.custom)"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "ia.input.button",
+                "meta": {
+                  "name": "Button_63"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "I2  Step 3: after restart",
+                  "primary": true,
+                  "style": {
+                    "margin": "2px 0px",
+                    "justifyContent": "flex-start",
+                    "textAlign": "left"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tdasocketAT.runner.start(\"I2\", self.view.custom)"
+                      }
+                    }
+                  }
+                }
               }
             ]
           },
@@ -1591,7 +1669,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_62"
+                  "name": "Label_65"
                 },
                 "position": {
                   "basis": "auto",
@@ -1744,7 +1822,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_64"
+                  "name": "Label_67"
                 },
                 "position": {
                   "basis": "auto",

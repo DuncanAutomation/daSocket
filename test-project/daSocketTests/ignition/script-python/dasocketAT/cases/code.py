@@ -2,8 +2,8 @@
 daSocket acceptance tests: the test cases. IDs match docs/acceptance-test-plan.md.
 
 Each case is a function that takes a ctx (see dasocketAT.runner.Ctx) and calls ctx.check() for each
-pass/fail point. Cases that need you to do something (restart Home Assistant, reboot the Pi) say so
-in the log and wait for it.
+pass/fail point. Cases that need you to do something (restart Home Assistant, reboot the Pi, restart
+the gateway) say so in the log and wait for it.
 """
 import time
 
@@ -391,6 +391,31 @@ def h2_maxArgument(ctx):
     system.dasocket.close(QUEUE)
 
 
+# ------------------------------------------------------------------ I. gateway restart (Home Assistant only)
+
+def i1_beforeRestart(ctx):
+    """Step 1 of 3. The module stays installed and running; nothing needs to be stopped first."""
+    if not ha.login(ctx):
+        return
+    scheduler, io = dasocketAT.runner.daSocketThreads()
+    ctx.note("before the restart: connections %s, threads scheduler %d, io %d" % (_names(), scheduler, io))
+    ctx.log("READY. Step 2: restart the gateway now (do not stop or disable the module first). "
+            "When the page reconnects, press 'I2 Step 3: after restart'.")
+
+
+def i2_afterRestart(ctx):
+    """Step 3 of 3: the restart closed every connection and the module came back cleanly."""
+    ctx.check(system.dasocket.hello() == "Hello World", "module is running again (hello)")
+    ctx.check(_names() == [], "the restart closed every connection", _names())
+    if not ha.login(ctx):
+        return
+    # The module's threads start with its first connection, so count them now.
+    scheduler, io = dasocketAT.runner.daSocketThreads()
+    ctx.check(scheduler == 1, "exactly one dasocket-scheduler thread (more means old threads leaked)", scheduler)
+    ctx.note("dasocket-io threads: %d" % io)
+    system.dasocket.close(ha.HA)
+
+
 # ------------------------------------------------------------------ the list the view shows
 
 def _case(caseId, title, fn, how):
@@ -425,6 +450,8 @@ CASES = [
     _case("G2", "Errors are readable", g2_errors, "No setup needed"),
     _case("H1", "Inbox keeps the newest 1000", h1_inboxLimit, "Needs HA URL + token"),
     _case("H2", "readMessages max argument", h2_maxArgument, "Needs HA URL + token"),
+    _case("I1", "Step 1: before restart", i1_beforeRestart, "Press, then restart the gateway (module stays running)"),
+    _case("I2", "Step 3: after restart", i2_afterRestart, "Press after the gateway restart"),
 ]
 
 _BY_ID = dict([(c["id"], c) for c in CASES])
