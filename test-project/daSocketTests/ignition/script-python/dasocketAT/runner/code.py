@@ -182,7 +182,9 @@ def _execute(caseId, cfg, printer=None):
     summary = "%d passed, %d failed" % (ctx.passed, ctx.failed)
     st["results"][caseId] = {"result": result, "detail": summary, "seconds": seconds,
                              "finished": time.strftime("%H:%M:%S")}
+    lastLine = ctx.notes[-1] if ctx.notes else ""
     ctx.log("END %s (%s) in %s s" % (result, summary, seconds))
+    st["last"] = {"id": caseId, "title": case["title"], "result": result, "summary": summary, "line": lastLine}
     return result
 
 
@@ -203,7 +205,7 @@ def start(caseId, viewConfig):
             _state()["running"] = None
 
     system.util.invokeAsynchronous(work)
-    return "Started %s" % caseId
+    return ""  # the status line shows progress and the result
 
 
 def runNow(caseId, cfg):
@@ -222,6 +224,7 @@ def clearResults():
     st = _state()
     if not st["running"]:
         st["results"].clear()
+        st.pop("last", None)
     del st["log"][:]
 
 
@@ -294,10 +297,28 @@ def resultsTable():
 
 
 def statusText():
+    """One line for the top of the view: what is running, or how the last test ended."""
     st = _state()
     if st["running"]:
-        return "Running %s ..." % st["running"]
-    return "Idle. Press a test button."
+        r = st["results"].get(st["running"]) or {}
+        return "Running %s ...  %s" % (st["running"], r.get("detail", ""))
+    last = st.get("last")
+    if last:
+        return "%s %s: %s (%s).  Last line: %s" % (last["id"], last["title"], last["result"], last["summary"],
+                                                   last["line"])
+    return "Idle. Press a test button. Results appear here, in the table and in the log."
+
+
+def statusStyle():
+    """Colors the status line by the last result."""
+    st = _state()
+    if st["running"]:
+        result = "RUNNING"
+    else:
+        result = (st.get("last") or {}).get("result", "")
+    style = dict(RESULT_STYLES.get(result, {"backgroundColor": "#EEEEEE"}))
+    style.update({"padding": "6px", "fontWeight": "bold", "borderRadius": "4px"})
+    return style
 
 
 def logText():
