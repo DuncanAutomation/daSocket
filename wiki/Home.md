@@ -23,22 +23,22 @@ Without Event Streams, the gateway log notes that the WebSocket source is off, a
 ***
 ## [Connection Tools](./Connection-Tools) - Event Streams NOT required
 
-* [system.dasocket.open](./open)
-* [system.dasocket.close](./close)
-* [system.dasocket.reconnect](./reconnect)
-* [system.dasocket.getConnectionNames](./getConnectionNames)
+* [system.dasocket.open](./open) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/open.mp4)
+* [system.dasocket.close](./close) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/close.mp4)
+* [system.dasocket.reconnect](./reconnect) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/reconnect.mp4)
+* [system.dasocket.getConnectionNames](./getConnectionNames) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getConnectionNames.mp4)
 ***
 ## [Message Tools](./Message-Tools) - Event Streams NOT required
 
-* [system.dasocket.send](./send)
-* [system.dasocket.sendBinary](./sendBinary)
-* [system.dasocket.readMessages](./readMessages)
+* [system.dasocket.send](./send) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/send.mp4)
+* [system.dasocket.sendBinary](./sendBinary) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/sendBinary.mp4)
+* [system.dasocket.readMessages](./readMessages) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/readMessages.mp4)
 ***
 ## [Status Tools](./Status-Tools) - Event Streams NOT required
 
-* [system.dasocket.hello](./hello)
-* [system.dasocket.getStatus](./getStatus)
-* [system.dasocket.getLastError](./getLastError)
+* [system.dasocket.hello](./hello) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/hello.mp4)
+* [system.dasocket.getStatus](./getStatus) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getStatus.mp4)
+* [system.dasocket.getLastError](./getLastError) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getLastError.mp4)
 ***
 ## [Event Streams WebSocket Source](./Event-Streams-WebSocket-Source) - Event Streams REQUIRED
 

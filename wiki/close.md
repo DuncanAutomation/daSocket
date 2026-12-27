@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the close() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/close.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/close.mp4)
+
+[Watch: Lane and Nano explain close()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/close.mp4) (about 1 minute, with sound and captions)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Closes a connection and forgets it, including any unread messages. Does nothing if no connection has that name. A closed connection does not reconnect.

@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the getLastError() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/getLastError.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getLastError.mp4)
+
+[Watch: Lane and Nano explain getLastError()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getLastError.mp4) (about 1 minute, with sound and captions)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Returns the most recent connection error, or `None` if the last attempt succeeded. Useful when [getStatus](./getStatus) shows `RECONNECTING`.

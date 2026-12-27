@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the hello() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/hello.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/hello.mp4)
+
+[Watch: Lane and Nano explain hello()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/hello.mp4) (about 1 minute, with sound and captions)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Returns the text "Hello World". Use it as a quick check that daSocket is installed and that `system.dasocket` is loaded in the scope you are running in. It is answered locally and does not touch any connection.

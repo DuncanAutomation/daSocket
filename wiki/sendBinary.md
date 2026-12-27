@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the sendBinary() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/sendBinary.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/sendBinary.mp4)
+
+[Watch: Lane and Nano explain sendBinary()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/sendBinary.mp4) (about 1 minute, with sound and captions)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Sends a binary message on a connection. Waits for the connection to open in the same way as [send](./send).

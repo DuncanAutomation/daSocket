@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the getConnectionNames() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/getConnectionNames.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getConnectionNames.mp4)
+
+[Watch: Lane and Nano explain getConnectionNames()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getConnectionNames.mp4) (about 1 minute, with sound and captions)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Lists the names of every daSocket connection on the Gateway: the ones scripts opened with [open](./open) and the ones owned by Event Streams WebSocket sources.

@@ -12,9 +12,9 @@ Send messages and read the messages a server sends back. All of these work on an
 
 $\color{Orange}\Large{\textbf{Functions}}$
 
-* [system.dasocket.send](./send)
-* [system.dasocket.sendBinary](./sendBinary)
-* [system.dasocket.readMessages](./readMessages)
+* [system.dasocket.send](./send) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/send.mp4)
+* [system.dasocket.sendBinary](./sendBinary) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/sendBinary.mp4)
+* [system.dasocket.readMessages](./readMessages) - [video](https://github.com/DuncanAutomation/daSocket/blob/main/videos/readMessages.mp4)
 
 ***
 

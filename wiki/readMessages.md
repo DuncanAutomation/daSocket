@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the readMessages() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/readMessages.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/readMessages.mp4)
+
+[Watch: Lane and Nano explain readMessages()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/readMessages.mp4) (about 1 minute, with sound and captions)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Removes and returns the text messages received on a connection opened with [open](./open), oldest first. Each message is returned once. Up to 1000 unread messages are kept per connection; when that fills up, the oldest are dropped.
