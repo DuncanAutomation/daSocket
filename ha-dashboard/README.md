@@ -12,8 +12,10 @@ daSocket module. There are no tags, database connections or Gateway settings in 
 
 1. Gateway web page > **Platform > System > Projects > Import Project**, choose
    `ha-dashboard\haDashboard.zip`, name the project `haDashboard`, click **Import**.
-2. Open `http://<gateway-ip>:8088/data/perspective/client/haDashboard`.
-3. Give it a Home Assistant long-lived access token, in one of two ways:
+2. In the Designer, open the project library script `haDash.config`, set `URL` to your Home Assistant's
+   address, and save. The address in this repo is only an example.
+3. Open `http://<gateway-ip>:8088/data/perspective/client/haDashboard`.
+4. Give it a Home Assistant long-lived access token, in one of two ways:
    - **Quick**: press the key button at the top right and paste it. It is kept in Gateway memory only,
      so you have to paste it again after a Gateway restart.
    - **Permanent**: store it as a Gateway secret, which is encrypted. Gateway web page >
@@ -21,7 +23,7 @@ daSocket module. There are no tags, database connections or Gateway settings in 
      `HomeAssistant`. Then its three dots menu > **Manage Secrets** > **Create Secret +**, name `token`,
      and paste the token as the value. The screen connects by itself within 10 seconds.
 
-The Home Assistant address (`ws://192.168.8.2:8123/api/websocket`), the entity names and the 12/24-hour
+The Home Assistant address, the entity names and the 12/24-hour
 clock are settings at the top of the project library script `haDash.config`.
 
 Anyone who can open the page can switch the lamp and replace the token. The project has no login; add one in

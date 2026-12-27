@@ -5,8 +5,8 @@ The access token is NOT here and must never be: this file goes to git and into p
 See haDash.link.readToken for the two places the token can come from.
 """
 
-# Home Assistant's WebSocket address, as the Gateway sees it.
-URL = "ws://192.168.8.2:8123/api/websocket"
+# Home Assistant's WebSocket address, as the Gateway sees it. CHANGE THIS to your own address after importing.
+URL = "ws://192.168.1.20:8123/api/websocket"
 
 # The Gateway secret that holds the long-lived access token
 # (Gateway web page > Platform > Security > Secret Providers, type "Internal").
