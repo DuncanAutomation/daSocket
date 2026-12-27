@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the getStatus() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/getStatus.jpg)](https://github.com/DuncanAutomation/daSocket/raw/main/videos/getStatus.mp4)
+
+[Watch: Lane and Nano explain getStatus()](https://github.com/DuncanAutomation/daSocket/raw/main/videos/getStatus.mp4) (about 1 minute, with sound and captions; the link downloads the video, then open it to play)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Returns the current state of a connection.

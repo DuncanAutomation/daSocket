@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the send() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/send.jpg)](https://github.com/DuncanAutomation/daSocket/raw/main/videos/send.mp4)
+
+[Watch: Lane and Nano explain send()](https://github.com/DuncanAutomation/daSocket/raw/main/videos/send.mp4) (about 1 minute, with sound and captions; the link downloads the video, then open it to play)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Sends a text message on a connection. If the connection is still connecting or reconnecting, it waits up to 10 seconds for it to open, then waits until the message has been sent.

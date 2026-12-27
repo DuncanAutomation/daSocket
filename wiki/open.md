@@ -4,6 +4,14 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 ***
 
+$\color{Orange}\Large{\textbf{Video}}$
+
+[![Watch the open() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/open.jpg)](https://github.com/DuncanAutomation/daSocket/raw/main/videos/open.mp4)
+
+[Watch: Lane and Nano explain open()](https://github.com/DuncanAutomation/daSocket/raw/main/videos/open.mp4) (about 1 minute, with sound and captions; the link downloads the video, then open it to play)
+
+***
+
 $\color{Orange}\Large{\textbf{Description}}$
 
 Opens a named WebSocket connection on the Gateway and waits for it to connect. Once open, the connection stays open and reconnects by itself (with a growing delay, 1 s up to 60 s) until you call [close](./close) or the module stops. Messages the server sends are kept for [readMessages](./readMessages).

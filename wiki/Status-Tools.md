@@ -12,9 +12,9 @@ Check that the module is loaded and see how a connection is doing. All of these 
 
 $\color{Orange}\Large{\textbf{Functions}}$
 
-* [system.dasocket.hello](./hello)
-* [system.dasocket.getStatus](./getStatus)
-* [system.dasocket.getLastError](./getLastError)
+* [system.dasocket.hello](./hello) - [video](https://github.com/DuncanAutomation/daSocket/raw/main/videos/hello.mp4)
+* [system.dasocket.getStatus](./getStatus) - [video](https://github.com/DuncanAutomation/daSocket/raw/main/videos/getStatus.mp4)
+* [system.dasocket.getLastError](./getLastError) - [video](https://github.com/DuncanAutomation/daSocket/raw/main/videos/getLastError.mp4)
 
 ***
 
