@@ -385,7 +385,7 @@
       {
         "type": "ia.container.flex",
         "meta": {
-          "name": "Flex_24"
+          "name": "Flex_25"
         },
         "position": {
           "basis": "auto",
@@ -506,7 +506,35 @@
                   "type": "script",
                   "scope": "G",
                   "config": {
-                    "script": "\tdasocketAT.runner.clearResults()"
+                    "script": "\tdasocketAT.runner.clearResults(\"at\")"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Button_24"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Clear log",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.runner.clearLog()"
                   }
                 }
               }
@@ -599,7 +627,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_25"
+                  "name": "Label_26"
                 },
                 "position": {
                   "basis": "auto",
@@ -617,7 +645,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_26"
+                  "name": "Label_27"
                 },
                 "position": {
                   "basis": "auto",
@@ -635,7 +663,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_27"
+                  "name": "Button_28"
                 },
                 "position": {
                   "basis": "auto",
@@ -665,7 +693,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_28"
+                  "name": "Button_29"
                 },
                 "position": {
                   "basis": "auto",
@@ -695,7 +723,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_29"
+                  "name": "Label_30"
                 },
                 "position": {
                   "basis": "auto",
@@ -713,7 +741,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_30"
+                  "name": "Button_31"
                 },
                 "position": {
                   "basis": "auto",
@@ -743,7 +771,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_31"
+                  "name": "Button_32"
                 },
                 "position": {
                   "basis": "auto",
@@ -773,7 +801,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_32"
+                  "name": "Label_33"
                 },
                 "position": {
                   "basis": "auto",
@@ -791,7 +819,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_33"
+                  "name": "Button_34"
                 },
                 "position": {
                   "basis": "auto",
@@ -821,7 +849,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_34"
+                  "name": "Button_35"
                 },
                 "position": {
                   "basis": "auto",
@@ -851,7 +879,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_35"
+                  "name": "Button_36"
                 },
                 "position": {
                   "basis": "auto",
@@ -881,7 +909,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_36"
+                  "name": "Button_37"
                 },
                 "position": {
                   "basis": "auto",
@@ -911,7 +939,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_37"
+                  "name": "Label_38"
                 },
                 "position": {
                   "basis": "auto",
@@ -929,7 +957,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_38"
+                  "name": "Button_39"
                 },
                 "position": {
                   "basis": "auto",
@@ -959,7 +987,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_39"
+                  "name": "Button_40"
                 },
                 "position": {
                   "basis": "auto",
@@ -989,7 +1017,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_40"
+                  "name": "Button_41"
                 },
                 "position": {
                   "basis": "auto",
@@ -1019,7 +1047,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_41"
+                  "name": "Button_42"
                 },
                 "position": {
                   "basis": "auto",
@@ -1049,7 +1077,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_42"
+                  "name": "Button_43"
                 },
                 "position": {
                   "basis": "auto",
@@ -1079,7 +1107,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_43"
+                  "name": "Button_44"
                 },
                 "position": {
                   "basis": "auto",
@@ -1109,7 +1137,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_44"
+                  "name": "Button_45"
                 },
                 "position": {
                   "basis": "auto",
@@ -1139,7 +1167,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_45"
+                  "name": "Label_46"
                 },
                 "position": {
                   "basis": "auto",
@@ -1157,7 +1185,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_46"
+                  "name": "Button_47"
                 },
                 "position": {
                   "basis": "auto",
@@ -1187,7 +1215,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_47"
+                  "name": "Button_48"
                 },
                 "position": {
                   "basis": "auto",
@@ -1217,7 +1245,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_48"
+                  "name": "Button_49"
                 },
                 "position": {
                   "basis": "auto",
@@ -1247,7 +1275,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_49"
+                  "name": "Button_50"
                 },
                 "position": {
                   "basis": "auto",
@@ -1277,7 +1305,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_50"
+                  "name": "Button_51"
                 },
                 "position": {
                   "basis": "auto",
@@ -1307,7 +1335,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_51"
+                  "name": "Button_52"
                 },
                 "position": {
                   "basis": "auto",
@@ -1337,7 +1365,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_52"
+                  "name": "Label_53"
                 },
                 "position": {
                   "basis": "auto",
@@ -1355,7 +1383,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_53"
+                  "name": "Button_54"
                 },
                 "position": {
                   "basis": "auto",
@@ -1385,7 +1413,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_54"
+                  "name": "Button_55"
                 },
                 "position": {
                   "basis": "auto",
@@ -1415,7 +1443,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_55"
+                  "name": "Button_56"
                 },
                 "position": {
                   "basis": "auto",
@@ -1445,7 +1473,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_56"
+                  "name": "Label_57"
                 },
                 "position": {
                   "basis": "auto",
@@ -1463,7 +1491,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_57"
+                  "name": "Button_58"
                 },
                 "position": {
                   "basis": "auto",
@@ -1493,7 +1521,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_58"
+                  "name": "Label_59"
                 },
                 "position": {
                   "basis": "auto",
@@ -1511,7 +1539,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_59"
+                  "name": "Button_60"
                 },
                 "position": {
                   "basis": "auto",
@@ -1541,7 +1569,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_60"
+                  "name": "Button_61"
                 },
                 "position": {
                   "basis": "auto",
@@ -1571,7 +1599,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_61"
+                  "name": "Label_62"
                 },
                 "position": {
                   "basis": "auto",
@@ -1589,7 +1617,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_62"
+                  "name": "Button_63"
                 },
                 "position": {
                   "basis": "auto",
@@ -1619,7 +1647,7 @@
               {
                 "type": "ia.input.button",
                 "meta": {
-                  "name": "Button_63"
+                  "name": "Button_64"
                 },
                 "position": {
                   "basis": "auto",
@@ -1669,7 +1697,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_65"
+                  "name": "Label_66"
                 },
                 "position": {
                   "basis": "auto",
@@ -1794,7 +1822,7 @@
                       "transforms": [
                         {
                           "type": "script",
-                          "code": "\treturn dasocketAT.runner.resultsTable()"
+                          "code": "\treturn dasocketAT.runner.resultsTable(\"at\")"
                         }
                       ]
                     }
@@ -1822,7 +1850,7 @@
               {
                 "type": "ia.display.label",
                 "meta": {
-                  "name": "Label_67"
+                  "name": "Label_68"
                 },
                 "position": {
                   "basis": "auto",

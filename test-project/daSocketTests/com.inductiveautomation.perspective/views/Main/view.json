@@ -1,0 +1,82 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1100,
+      "width": 1400
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "height": "100%"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.tab",
+        "meta": {
+          "name": "Tabs"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 1,
+          "shrink": 1
+        },
+        "props": {
+          "currentTabIndex": 0,
+          "tabs": [
+            "Acceptance tests",
+            "Event Streams"
+          ],
+          "tabSize": {
+            "width": 170,
+            "height": 34
+          },
+          "menuStyle": {
+            "fontSize": "14px",
+            "fontWeight": "bold"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "AcceptanceTests"
+            },
+            "position": {
+              "tabIndex": 0
+            },
+            "props": {
+              "path": "daSocketTests",
+              "style": {
+                "height": "100%"
+              }
+            }
+          },
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "EventStreams"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "props": {
+              "path": "EventStreamTests",
+              "style": {
+                "height": "100%"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
