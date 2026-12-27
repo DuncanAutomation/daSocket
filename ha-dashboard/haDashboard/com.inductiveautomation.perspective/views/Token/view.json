@@ -1,0 +1,87 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {},
+  "props": {
+    "defaultSize": {
+      "width": 420,
+      "height": 210
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "ha-popup"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Help"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "text": "Paste a Home Assistant long-lived access token. It is kept in Gateway memory only, so it is gone after a Gateway restart. To make it permanent, store it as a Gateway secret (see the README).",
+          "style": {
+            "classes": "ha-help"
+          }
+        }
+      },
+      {
+        "type": "ia.input.password-field",
+        "version": 0,
+        "meta": {
+          "name": "Token"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "text": "",
+          "placeholder": "Access token"
+        },
+        "propConfig": {
+          "props.text": {
+            "persistent": false
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "version": 0,
+        "meta": {
+          "name": "Connect"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Connect"
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\ttoken = self.getSibling(\"Token\").props\n\thaDash.link.useToken(token.text)\n\ttoken.text = \"\"\n\tsystem.perspective.closePopup(\"token\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "custom": {
+    "clock": {
+      "time": "",
+      "second": "",
+      "ampm": ""
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.clock": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "runScript(\"haDash.cards.clock\", 250, {session.props.device.timezone.id})"
+        }
+      },
+      "persistent": false
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 207,
+      "height": 90
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row",
+      "style": {
+        "classes": "ha-card"
+      },
+      "justify": "center",
+      "alignItems": "center"
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Time"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "classes": "ha-clock-time"
+          }
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.clock.time"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Small"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "ha-clock-small"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Second"
+            },
+            "position": {},
+            "props": {
+              "text": "",
+              "style": {
+                "classes": "ha-clock-second"
+              }
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.clock.second"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "AmPm"
+            },
+            "position": {},
+            "props": {
+              "text": "",
+              "style": {
+                "classes": "ha-clock-ampm"
+              }
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.clock.ampm"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

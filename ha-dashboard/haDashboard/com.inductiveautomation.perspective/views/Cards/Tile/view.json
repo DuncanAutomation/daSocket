@@ -1,0 +1,551 @@
+{
+  "custom": {
+    "card": {
+      "text": "",
+      "icon": "M7.27,10L9,7H14.42L15.58,5L15.5,4.5A1.5,1.5 0 0,1 17,3A1.5,1.5 0 0,1 18.5,4.5C18.5,5.21 18,5.81 17.33,5.96L16.37,7.63L17.73,10L18.59,8.5L18.5,8A1.5,1.5 0 0,1 20,6.5A1.5,1.5 0 0,1 21.5,8C21.5,8.71 21,9.3 20.35,9.46L18.89,12L20.62,15C21.39,15.07 22,15.71 22,16.5A1.5,1.5 0 0,1 20.5,18A1.5,1.5 0 0,1 19,16.5V16.24L17.73,14L16.37,16.37L17.33,18.04C18,18.19 18.5,18.79 18.5,19.5A1.5,1.5 0 0,1 17,21A1.5,1.5 0 0,1 15.5,19.5L15.58,19L14.42,17H10.58L9.42,19L9.5,19.5A1.5,1.5 0 0,1 8,21A1.5,1.5 0 0,1 6.5,19.5C6.5,18.79 7,18.19 7.67,18.04L8.63,16.37L4.38,9C3.61,8.93 3,8.29 3,7.5A1.5,1.5 0 0,1 4.5,6A1.5,1.5 0 0,1 6,7.5C6,7.59 6,7.68 6,7.76L7.27,10M10.15,9L8.42,12L10.15,15H14.85L16.58,12L14.85,9H10.15Z",
+      "color": "#44739e",
+      "badge": false,
+      "on": false,
+      "switchIcon": "M12,2C9.76,2 7.78,3.05 6.5,4.68L16.31,14.5C17.94,13.21 19,11.24 19,9A7,7 0 0,0 12,2M3.28,4L2,5.27L5.04,8.3C5,8.53 5,8.76 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H14.73L18.73,22L20,20.72L3.28,4M9,20V21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9Z",
+      "percent": 0,
+      "usable": true
+    },
+    "trend": {
+      "line": "",
+      "fill": ""
+    }
+  },
+  "params": {
+    "entity": "sensor.pm2_sensor_pm25",
+    "name": "Name",
+    "icon": "molecule",
+    "content": "state",
+    "large": false,
+    "feature": "none",
+    "hours": 24
+  },
+  "propConfig": {
+    "params.entity": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.icon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.content": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.large": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.feature": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.hours": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "custom.card": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "runScript(\"haDash.cards.tile\", 250, {view.params.entity}, {view.params.icon}, {view.params.content})"
+        }
+      },
+      "persistent": false
+    },
+    "custom.trend": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "if({view.params.feature} = \"trend\", runScript(\"haDash.cards.graph\", 5000, {view.params.entity}, {view.params.hours}, 554, 42), null)"
+        }
+      },
+      "persistent": false
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 422,
+      "height": 110
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "ha-card"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Heading"
+        },
+        "position": {
+          "grow": 1,
+          "basis": "0px"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "classes": "ha-heading"
+          },
+          "alignItems": "center"
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "36px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "ha-badge"
+              },
+              "justify": "center",
+              "alignItems": "center"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.card.color"
+                  }
+                }
+              },
+              "props.style.classes": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({view.custom.card.badge}, \"ha-badge ha-badge-on\", \"ha-badge\")"
+                  }
+                }
+              }
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.params.entity == haDash.config.LAMP:\n\t\thaDash.link.toggleLamp()"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "ia.shapes.svg",
+                "version": 0,
+                "meta": {
+                  "name": "Symbol"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "viewBox": "0 0 24 24",
+                  "elements": [
+                    {
+                      "type": "path",
+                      "name": "shape",
+                      "d": "M7.27,10L9,7H14.42L15.58,5L15.5,4.5A1.5,1.5 0 0,1 17,3A1.5,1.5 0 0,1 18.5,4.5C18.5,5.21 18,5.81 17.33,5.96L16.37,7.63L17.73,10L18.59,8.5L18.5,8A1.5,1.5 0 0,1 20,6.5A1.5,1.5 0 0,1 21.5,8C21.5,8.71 21,9.3 20.35,9.46L18.89,12L20.62,15C21.39,15.07 22,15.71 22,16.5A1.5,1.5 0 0,1 20.5,18A1.5,1.5 0 0,1 19,16.5V16.24L17.73,14L16.37,16.37L17.33,18.04C18,18.19 18.5,18.79 18.5,19.5A1.5,1.5 0 0,1 17,21A1.5,1.5 0 0,1 15.5,19.5L15.58,19L14.42,17H10.58L9.42,19L9.5,19.5A1.5,1.5 0 0,1 8,21A1.5,1.5 0 0,1 6.5,19.5C6.5,18.79 7,18.19 7.67,18.04L8.63,16.37L4.38,9C3.61,8.93 3,8.29 3,7.5A1.5,1.5 0 0,1 4.5,6A1.5,1.5 0 0,1 6,7.5C6,7.59 6,7.68 6,7.76L7.27,10M10.15,9L8.42,12L10.15,15H14.85L16.58,12L14.85,9H10.15Z",
+                      "fill": {
+                        "paint": "currentColor"
+                      }
+                    }
+                  ],
+                  "style": {
+                    "classes": "ha-icon",
+                    "width": "24px",
+                    "height": "24px"
+                  }
+                },
+                "propConfig": {
+                  "props.elements[0].d": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.custom.card.icon"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Info"
+            },
+            "position": {
+              "grow": 1,
+              "basis": "0px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "ha-info"
+              },
+              "justify": "center"
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Name"
+                },
+                "position": {},
+                "props": {
+                  "text": "",
+                  "style": {
+                    "classes": "ha-name"
+                  }
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.params.name"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "State"
+                },
+                "position": {},
+                "props": {
+                  "text": "",
+                  "style": {
+                    "classes": "ha-state"
+                  }
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.custom.card.text"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.shapes.svg",
+        "version": 0,
+        "meta": {
+          "name": "Trend"
+        },
+        "position": {
+          "basis": "42px",
+          "shrink": 0
+        },
+        "props": {
+          "viewBox": "0 0 554 42",
+          "preserveAspectRatio": "none",
+          "elements": [
+            {
+              "type": "path",
+              "name": "area",
+              "d": "",
+              "fill": {
+                "paint": "currentColor",
+                "opacity": 0.1
+              },
+              "stroke": {
+                "paint": "none"
+              }
+            },
+            {
+              "type": "path",
+              "name": "line",
+              "d": "",
+              "fill": {
+                "paint": "none"
+              },
+              "stroke": {
+                "paint": "currentColor",
+                "width": 2,
+                "opacity": 0.8,
+                "linecap": "round",
+                "linejoin": "round"
+              },
+              "vectorEffect": "non-scaling-stroke"
+            }
+          ],
+          "style": {
+            "classes": "ha-trend"
+          }
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.feature} = \"trend\""
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.card.color"
+              }
+            }
+          },
+          "props.elements[0].d": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.trend.fill"
+              }
+            }
+          },
+          "props.elements[1].d": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.trend.line"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Toggle"
+        },
+        "position": {
+          "basis": "42px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "style": {}
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.feature} = \"toggle\""
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.card.color"
+              }
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"ha-control ha-switch\" + if({view.custom.card.on}, \" ha-switch-on\", \"\") + if({view.custom.card.usable}, \"\", \" ha-disabled\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\thaDash.link.toggleLamp()"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Thumb"
+            },
+            "position": {
+              "basis": "50%",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "ha-thumb"
+              },
+              "justify": "center",
+              "alignItems": "center"
+            },
+            "children": [
+              {
+                "type": "ia.shapes.svg",
+                "version": 0,
+                "meta": {
+                  "name": "Symbol"
+                },
+                "position": {
+                  "basis": "20px",
+                  "shrink": 0
+                },
+                "props": {
+                  "viewBox": "0 0 24 24",
+                  "elements": [
+                    {
+                      "type": "path",
+                      "name": "shape",
+                      "d": "M7.27,10L9,7H14.42L15.58,5L15.5,4.5A1.5,1.5 0 0,1 17,3A1.5,1.5 0 0,1 18.5,4.5C18.5,5.21 18,5.81 17.33,5.96L16.37,7.63L17.73,10L18.59,8.5L18.5,8A1.5,1.5 0 0,1 20,6.5A1.5,1.5 0 0,1 21.5,8C21.5,8.71 21,9.3 20.35,9.46L18.89,12L20.62,15C21.39,15.07 22,15.71 22,16.5A1.5,1.5 0 0,1 20.5,18A1.5,1.5 0 0,1 19,16.5V16.24L17.73,14L16.37,16.37L17.33,18.04C18,18.19 18.5,18.79 18.5,19.5A1.5,1.5 0 0,1 17,21A1.5,1.5 0 0,1 15.5,19.5L15.58,19L14.42,17H10.58L9.42,19L9.5,19.5A1.5,1.5 0 0,1 8,21A1.5,1.5 0 0,1 6.5,19.5C6.5,18.79 7,18.19 7.67,18.04L8.63,16.37L4.38,9C3.61,8.93 3,8.29 3,7.5A1.5,1.5 0 0,1 4.5,6A1.5,1.5 0 0,1 6,7.5C6,7.59 6,7.68 6,7.76L7.27,10M10.15,9L8.42,12L10.15,15H14.85L16.58,12L14.85,9H10.15Z",
+                      "fill": {
+                        "paint": "currentColor"
+                      }
+                    }
+                  ],
+                  "style": {
+                    "classes": "ha-icon",
+                    "width": "20px",
+                    "height": "20px"
+                  }
+                },
+                "propConfig": {
+                  "props.elements[0].d": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.custom.card.switchIcon"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.input.slider",
+        "version": 0,
+        "meta": {
+          "name": "Brightness"
+        },
+        "position": {
+          "basis": "42px",
+          "shrink": 0
+        },
+        "props": {
+          "min": 1,
+          "max": 100,
+          "value": 1,
+          "style": {
+            "classes": "ha-control ha-slider"
+          }
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.feature} = \"brightness\""
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.card.color"
+              }
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.card.usable"
+              }
+            }
+          },
+          "props.value": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "max(1, {view.custom.card.percent})"
+              }
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"ha-control ha-slider\" + if({view.custom.card.on}, \"\", \" ha-slider-off\") + if({view.custom.card.usable}, \"\", \" ha-disabled\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\thaDash.link.setLamp(True, self.props.value)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        }
+      }
+    ],
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "type": "expr",
+          "config": {
+            "expression": "if({view.params.large}, \"ha-card ha-large\", \"ha-card\")"
+          }
+        }
+      }
+    }
+  }
+}

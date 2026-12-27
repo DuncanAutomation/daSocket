@@ -1,0 +1,8 @@
+{
+  "pages": {
+    "/": {
+      "title": "Home Assistant",
+      "viewPath": "Main"
+    }
+  }
+}

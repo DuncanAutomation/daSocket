@@ -1,0 +1,828 @@
+{
+  "custom": {
+    "banner": ""
+  },
+  "params": {},
+  "propConfig": {
+    "custom.banner": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "runScript(\"haDash.link.banner\", 500)"
+        }
+      },
+      "persistent": false
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1024,
+      "height": 920
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "ha-screen"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.tab",
+        "version": 0,
+        "meta": {
+          "name": "Tabs"
+        },
+        "position": {
+          "grow": 1,
+          "basis": "0px"
+        },
+        "props": {
+          "tabs": [
+            {
+              "viewPath": "TabLabel",
+              "viewParams": {
+                "icon": "clock",
+                "text": "Info"
+              },
+              "width": 89,
+              "runWhileHidden": false,
+              "disabled": false
+            },
+            {
+              "viewPath": "TabLabel",
+              "viewParams": {
+                "icon": "lightbulb",
+                "text": "Lights"
+              },
+              "width": 103,
+              "runWhileHidden": false,
+              "disabled": false
+            }
+          ],
+          "currentTabIndex": 0,
+          "menuType": "modern",
+          "tabSize": {
+            "width": 96,
+            "height": 56
+          },
+          "menuStyle": {
+            "classes": "ha-header",
+            "backgroundColor": "#1c1c1c"
+          },
+          "contentStyle": {
+            "classes": "ha-content"
+          },
+          "tabStyle": {
+            "active": {
+              "classes": "ha-tab-active"
+            },
+            "inactive": {
+              "classes": "ha-tab-inactive"
+            },
+            "disabled": {}
+          },
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Info"
+            },
+            "position": {
+              "tabIndex": 0
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "classes": "ha-page ha-info-page"
+              },
+              "alignItems": "flex-start"
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "Left"
+                },
+                "position": {
+                  "basis": "422px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "ha-column"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "ClockAndPm"
+                    },
+                    "position": {
+                      "basis": "90px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "classes": "ha-gap"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "Clock"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Clock",
+                          "params": {}
+                        }
+                      },
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "InsidePm"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Tile",
+                          "params": {
+                            "entity": "sensor.pm2_sensor_pm25",
+                            "name": "Inside PM 2.5",
+                            "icon": "molecule",
+                            "content": "state",
+                            "large": true,
+                            "feature": "none",
+                            "hours": 24
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Sun"
+                    },
+                    "position": {
+                      "basis": "90px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "classes": "ha-gap ha-row-end"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "Sunset"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Tile",
+                          "params": {
+                            "entity": "sensor.sun_next_setting",
+                            "name": "Sunset",
+                            "icon": "sunClock",
+                            "content": "state",
+                            "large": true,
+                            "feature": "none",
+                            "hours": 24
+                          }
+                        }
+                      },
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "SunElevation"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Tile",
+                          "params": {
+                            "entity": "sensor.sun_solar_elevation",
+                            "name": "Sun Elevation",
+                            "icon": "themeLightDark",
+                            "content": "state",
+                            "large": true,
+                            "feature": "none",
+                            "hours": 24
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "TemperatureGauges"
+                    },
+                    "position": {
+                      "basis": "228px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "classes": "ha-gap ha-row-end"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "InsideTemperature"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Gauge",
+                          "params": {
+                            "entity": "sensor.0xa4c138df52626d03_temperature",
+                            "name": "Inside Temperature",
+                            "green": 26,
+                            "yellow": 30,
+                            "red": 32
+                          }
+                        }
+                      },
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "OutsideTemperature"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Gauge",
+                          "params": {
+                            "entity": "sensor.balcony_temp_sensor_temperature_2",
+                            "name": "Outside Temperature",
+                            "green": 26,
+                            "yellow": 30,
+                            "red": 32
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "HumidityGauges"
+                    },
+                    "position": {
+                      "basis": "228px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "classes": "ha-gap ha-row-end"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "InsideHumidity"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Gauge",
+                          "params": {
+                            "entity": "sensor.0xa4c138df52626d03_humidity",
+                            "name": "Inside Humidity",
+                            "green": 0,
+                            "yellow": 70,
+                            "red": 80
+                          }
+                        }
+                      },
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "OutsideHumidity"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Gauge",
+                          "params": {
+                            "entity": "sensor.balcony_temp_sensor_humidity_2",
+                            "name": "Outside Humidity",
+                            "green": 0,
+                            "yellow": 70,
+                            "red": 80
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "TableLamp"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "light.table_lamp",
+                        "name": "Table Lamp",
+                        "icon": "light",
+                        "content": "state",
+                        "large": false,
+                        "feature": "toggle",
+                        "hours": 24
+                      }
+                    }
+                  },
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "Brightness"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "light.table_lamp",
+                        "name": "Brightness",
+                        "icon": "light",
+                        "content": "brightness",
+                        "large": false,
+                        "feature": "brightness",
+                        "hours": 24
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "Right"
+                },
+                "position": {
+                  "grow": 1,
+                  "basis": "0px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "ha-column"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "Pm"
+                    },
+                    "position": {
+                      "basis": "188px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "sensor.pm2_sensor_pm25",
+                        "name": "PM 2.5",
+                        "icon": "molecule",
+                        "content": "state",
+                        "large": true,
+                        "feature": "trend",
+                        "hours": 4
+                      },
+                      "style": {
+                        "classes": "ha-row-end"
+                      }
+                    }
+                  },
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "InsideTemperatureTrend"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "sensor.0xa4c138df52626d03_temperature",
+                        "name": "Inside Temperature",
+                        "icon": "thermometer",
+                        "content": "state",
+                        "large": false,
+                        "feature": "trend",
+                        "hours": 24
+                      }
+                    }
+                  },
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "OutsideTemperatureTrend"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "sensor.balcony_temp_sensor_temperature_2",
+                        "name": "Outside Temperature",
+                        "icon": "thermometer",
+                        "content": "state",
+                        "large": false,
+                        "feature": "trend",
+                        "hours": 24
+                      },
+                      "style": {
+                        "classes": "ha-row-end"
+                      }
+                    }
+                  },
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "InsideHumidityTrend"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "sensor.0xa4c138df52626d03_humidity",
+                        "name": "Inside Humidity",
+                        "icon": "waterPercent",
+                        "content": "state",
+                        "large": false,
+                        "feature": "trend",
+                        "hours": 24
+                      }
+                    }
+                  },
+                  {
+                    "type": "ia.display.view",
+                    "version": 0,
+                    "meta": {
+                      "name": "OutsideHumidityTrend"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "Cards/Tile",
+                      "params": {
+                        "entity": "sensor.balcony_temp_sensor_humidity_2",
+                        "name": "Outside Humidity",
+                        "icon": "waterPercent",
+                        "content": "state",
+                        "large": false,
+                        "feature": "trend",
+                        "hours": 24
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Lights"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "ha-page"
+              },
+              "alignItems": "center"
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "Section"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "ha-section"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Heading"
+                    },
+                    "position": {
+                      "basis": "25.6px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "classes": "ha-section-heading"
+                      },
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "ia.shapes.svg",
+                        "version": 0,
+                        "meta": {
+                          "name": "Icon"
+                        },
+                        "position": {
+                          "basis": "18px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "viewBox": "0 0 24 24",
+                          "elements": [
+                            {
+                              "type": "path",
+                              "name": "shape",
+                              "d": "M7,2H17A2,2 0 0,1 19,4V9H5V4A2,2 0 0,1 7,2M19,19A2,2 0 0,1 17,21V22H15V21H9V22H7V21A2,2 0 0,1 5,19V10H19V19M8,5V7H10V5H8M8,12V15H10V12H8Z",
+                              "fill": {
+                                "paint": "currentColor"
+                              }
+                            }
+                          ],
+                          "style": {
+                            "classes": "ha-icon",
+                            "width": "18px",
+                            "height": "18px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "ia.display.label",
+                        "version": 0,
+                        "meta": {
+                          "name": "Text"
+                        },
+                        "position": {},
+                        "props": {
+                          "text": "Table Lamp",
+                          "style": {
+                            "classes": "ha-heading-text"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Tiles"
+                    },
+                    "position": {
+                      "basis": "120px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "classes": "ha-gap"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "Power"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Tile",
+                          "params": {
+                            "entity": "light.table_lamp",
+                            "name": "Power",
+                            "icon": "light",
+                            "content": "state",
+                            "large": false,
+                            "feature": "toggle",
+                            "hours": 24
+                          }
+                        }
+                      },
+                      {
+                        "type": "ia.display.view",
+                        "version": 0,
+                        "meta": {
+                          "name": "Brightness"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "basis": "0px"
+                        },
+                        "props": {
+                          "path": "Cards/Tile",
+                          "params": {
+                            "entity": "light.table_lamp",
+                            "name": "Brightness",
+                            "icon": "brightness7",
+                            "content": "brightness",
+                            "large": false,
+                            "feature": "brightness",
+                            "hours": 24
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "TokenButton"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "ha-key"
+          },
+          "justify": "center",
+          "alignItems": "center"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.openPopup(\"token\", \"Token\", title=\"Home Assistant access token\", modal=True, overlayDismiss=True, width=420, height=250)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "children": [
+          {
+            "type": "ia.shapes.svg",
+            "version": 0,
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "props": {
+              "viewBox": "0 0 24 24",
+              "elements": [
+                {
+                  "type": "path",
+                  "name": "shape",
+                  "d": "M22,18V22H18V19H15V16H12L9.74,13.74C9.19,13.91 8.61,14 8,14A6,6 0 0,1 2,8A6,6 0 0,1 8,2A6,6 0 0,1 14,8C14,8.61 13.91,9.19 13.74,9.74L22,18M7,5A2,2 0 0,0 5,7A2,2 0 0,0 7,9A2,2 0 0,0 9,7A2,2 0 0,0 7,5Z",
+                  "fill": {
+                    "paint": "currentColor"
+                  }
+                }
+              ],
+              "style": {
+                "classes": "ha-icon",
+                "width": "24px",
+                "height": "24px"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Banner"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "classes": "ha-banner"
+          }
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.banner"
+              }
+            }
+          },
+          "position.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.custom.banner} != \"\""
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

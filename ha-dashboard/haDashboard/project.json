@@ -1,0 +1,7 @@
+{
+  "title": "Home Assistant Dashboard",
+  "description": "Live copy of the Home Assistant main dashboard, over the daSocket module",
+  "parent": "",
+  "enabled": true,
+  "inheritable": false
+}

@@ -23,7 +23,7 @@ what each test checks, and for the Designer-scope tests (B2, C4, G1, G3), which 
 ## 1. Test environment
 
 ```
- Windows PC (DESKTOP-UIVB4MN)                 Raspberry Pi
+ Windows PC                                   Raspberry Pi
  ├─ Designer Launcher + Designer              └─ Home Assistant OS
  ├─ daSocket source + build                      ws://<pi-ip>:8123/api/websocket
  └─ VM (Ignition 8.3 gateway)
