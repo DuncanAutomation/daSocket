@@ -454,8 +454,17 @@ CASES = [
     _case("I2", "Step 3: after restart", i2_afterRestart, "Press after the gateway restart"),
 ]
 
-_BY_ID = dict([(c["id"], c) for c in CASES])
+def allCases(group=None):
+    """group "at" = the acceptance tests above, "es" = the Event Streams tests (dasocketAT.es), None = both."""
+    if group == "at":
+        return CASES
+    if group == "es":
+        return dasocketAT.es.CASES
+    return CASES + dasocketAT.es.CASES
 
 
 def get(caseId):
-    return _BY_ID.get(caseId)
+    for case in allCases():
+        if case["id"] == caseId:
+            return case
+    return None

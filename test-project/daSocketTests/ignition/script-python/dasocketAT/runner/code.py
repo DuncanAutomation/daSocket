@@ -122,6 +122,12 @@ class Ctx(object):
                 raise Stopped()
             time.sleep(min(0.2, max(0, end - time.time())))
 
+    def needToken(self):
+        if self.cfg.get("tokenError"):
+            raise ValueError(self.cfg["tokenError"])
+        if not self.cfg.get("token"):
+            raise ValueError("Enter the Home Assistant token (or a token file path) first")
+
     def needHa(self):
         if not self.cfg.get("haUrl"):
             raise ValueError("Set the Home Assistant URL first")
@@ -228,12 +234,21 @@ def stop():
     _log("Stop requested")
 
 
-def clearResults():
+def clearResults(group=None):
+    """Clears the results table (one group, or all). The log is kept; use clearLog() for that."""
     st = _state()
-    if not st["running"]:
-        st["results"].clear()
+    if st["running"]:
+        _notice("Busy: %s is still running. Wait, or press Stop." % st["running"])
+        return
+    ids = [c["id"] for c in dasocketAT.cases.allCases(group)]
+    for caseId in ids:
+        st["results"].pop(caseId, None)
+    if (st.get("last") or {}).get("id") in ids:
         st.pop("last", None)
-    del st["log"][:]
+
+
+def clearLog():
+    del _state()["log"][:]
 
 
 # ---------------------------------------------------------------- utilities (run at once)
@@ -287,10 +302,11 @@ RESULT_STYLES = {
 }
 
 
-def resultsTable():
+def resultsTable(group=None):
+    """Rows for the results table: group "at" (acceptance tests), "es" (Event Streams) or None (all)."""
     st = _state()
     rows = []
-    for case in dasocketAT.cases.CASES:
+    for case in dasocketAT.cases.allCases(group):
         r = st["results"].get(case["id"])
         result = r["result"] if r else ""
         rows.append({
