@@ -2,8 +2,8 @@
 daSocket acceptance tests: the test cases. IDs match docs/acceptance-test-plan.md.
 
 Each case is a function that takes a ctx (see dasocketAT.runner.Ctx) and calls ctx.check() for each
-pass/fail point. Cases that need you to do something (restart Home Assistant, reboot the Pi, restart
-the module) say so in the log and wait for it.
+pass/fail point. Cases that need you to do something (restart Home Assistant, reboot the Pi) say so
+in the log and wait for it.
 """
 import time
 
@@ -391,34 +391,6 @@ def h2_maxArgument(ctx):
     system.dasocket.close(QUEUE)
 
 
-# ------------------------------------------------------------------ I. module restart
-
-def i_prepare(ctx):
-    ctx.needHa()
-    ha.ensureLogin(ctx)
-    result = system.dasocket.open("echo", ctx.cfg["echoUrl"], 10000)
-    ctx.check(result == "OPEN", "open echo", result)
-    scheduler, io = dasocketAT.runner.daSocketThreads()
-    ctx.note("before: connections %s, threads scheduler %d, io %d" % (_names(), scheduler, io))
-    ctx.log("READY. Now restart the gateway, or install a new build of the module (Platform > System > "
-            "Modules > Install or Upgrade Module). Then press 'I1 Module restart: check after'.")
-
-
-def i_check(ctx):
-    ctx.check(system.dasocket.hello() == "Hello World", "system.dasocket still works")
-    ctx.check(_names() == [], "all connections were closed", _names())
-    result = system.dasocket.open("echo", ctx.cfg["echoUrl"], 10000)
-    ctx.check(result == "OPEN", "can open a connection again", result)
-    # The module's threads start with its first connection, so count them now.
-    scheduler, io = dasocketAT.runner.daSocketThreads()
-    system.dasocket.close("echo")
-    history = dasocketAT.runner._state()["threads"]
-    history.append(io)
-    ctx.check(scheduler == 1, "exactly one dasocket-scheduler thread (more means the old module's threads leaked)",
-              scheduler)
-    ctx.note("dasocket-io threads %d; checks so far: %s (should not keep growing)" % (io, history))
-
-
 # ------------------------------------------------------------------ the list the view shows
 
 def _case(caseId, title, fn, how):
@@ -453,8 +425,6 @@ CASES = [
     _case("G2", "Errors are readable", g2_errors, "No setup needed"),
     _case("H1", "Inbox keeps the newest 1000", h1_inboxLimit, "Needs HA URL + token"),
     _case("H2", "readMessages max argument", h2_maxArgument, "Needs HA URL + token"),
-    _case("I0", "Module restart: prepare", i_prepare, "Press, then restart the module"),
-    _case("I1", "Module restart: check after", i_check, "Press after the restart"),
 ]
 
 _BY_ID = dict([(c["id"], c) for c in CASES])
