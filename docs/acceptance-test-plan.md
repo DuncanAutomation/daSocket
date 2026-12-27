@@ -3,7 +3,8 @@
 **Scope:** the `system.dasocket` script functions that do **not** need Event Streams:
 `hello`, `open`, `close`, `send`, `sendBinary`, `readMessages`, `getStatus`, `getLastError`,
 `getConnectionNames` and `reconnect`, in both **Designer** and **Gateway** scope.
-The Event Streams WebSocket source is out of scope for this round.
+The Event Streams WebSocket source has its own section, [K](#k-event-streams-source-needs-the-event-streams-module),
+which needs the Event Streams module installed.
 
 **Goal:** show that the module installs cleanly, talks to a real server (Home Assistant) and a public echo
 server, and recovers by itself when the server goes away.
@@ -469,6 +470,30 @@ time: don't stop or disable it.
   no repeated warnings in the `daSocket` log.
 - [ ] Pass  [ ] Fail  Notes:
 
+### K. Event Streams source (needs the Event Streams module)
+
+Run these on the **Event Streams** tab of the test page. The project includes an Event Stream named
+`haStream`: its source is the daSocket WebSocket source (connection name `esHa`) and its only handler is a
+Script handler that passes every event to `dasocketAT.es.record()`, so the page can check what the stream
+delivered. The stream stores no token (its "send on open" is empty): ES2 logs in by sending the auth
+message on the stream's own connection with `system.dasocket.send("esHa", ...)`.
+
+Setup: in the Designer, open **Event Streams > haStream**, set the source URL to
+`ws://<pi-ip>:8123/api/websocket`, tick **Enabled**, save. Paste the token on the Event Streams tab.
+
+| ID | What it checks | Pass |
+|----|----------------|------|
+| ES1 | Stream and connection exist | `haStream` is listed by `system.eventstream.listEventStreams`; `esHa` is OPEN |
+| ES2 | Login and metadata through the stream | `auth_required` and `auth_ok` arrive as stream events; metadata `connectionName`, `url`, `messageType` (`text`) and `receivedAt` (epoch ms) are right |
+| ES3 | Ping / pong | a `pong` with the same id arrives through the stream (run ES2 first) |
+| ES4 | subscribe_events | subscribe is accepted and a `state_changed` event arrives when you toggle a light |
+| ES5 | Script limits on a stream's connection | `readMessages("esHa")` is empty; `open("esHa", ...)` is refused with a message naming Event Streams; the connection stays |
+| ES6 | reconnect() | `esHa` is OPEN again, a new `auth_required` comes through, login works again |
+| ES7 | Diagnostics | `system.eventstream.getDiagnostics` answers and the handler has received events |
+| ES8 | Disable / enable the stream | press ES8, then untick Enabled on `haStream` and save, then tick it and save: `esHa` goes away, then comes back OPEN |
+
+- [ ] ES1  [ ] ES2  [ ] ES3  [ ] ES4  [ ] ES5  [ ] ES6  [ ] ES7  [ ] ES8  Notes:
+
 ---
 
 ## 5. Exit criteria
@@ -476,6 +501,7 @@ time: don't stop or disable it.
 Acceptance passes when:
 
 - [ ] All of sections A to I pass (D5 and J may be recorded as findings instead).
+- [ ] If the gateway has Event Streams: section K passes.
 - [ ] No `ERROR` lines from `daSocket*` loggers during the run (warnings during the failure tests are expected).
 - [ ] Every finding below has an issue, a fix, or a note that it is accepted as-is.
 

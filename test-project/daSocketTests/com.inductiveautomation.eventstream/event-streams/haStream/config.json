@@ -1,0 +1,58 @@
+{
+  "enabled": false,
+  "source": {
+    "type": "com.duncanautomation.dasocket.websocket-source",
+    "config": {
+      "connectionName": "esHa",
+      "url": "ws://192.168.1.20:8123/api/websocket",
+      "headers": "",
+      "sendOnOpen": "",
+      "reconnectMinMs": 1000,
+      "reconnectMaxMs": 60000,
+      "pingIntervalSec": 30
+    }
+  },
+  "sourceEncoder": {
+    "type": "ignition.string",
+    "properties": {
+      "encoding": "UTF-8"
+    }
+  },
+  "handlers": [
+    {
+      "enabled": true,
+      "type": "ignition.script",
+      "config": {
+        "userCode": "\t# Hands every event to the test page (dasocketAT.es) so the Event Streams tests can check it.\n\tdasocketAT.es.record(events)"
+      },
+      "failureStrategy": {
+        "type": "IGNORE",
+        "retryPolicy": null
+      }
+    }
+  ],
+  "batch": {
+    "debounceMs": 100,
+    "maxWaitMs": 1000,
+    "maxQueueSize": 0,
+    "overflow": "DROP_OLDEST"
+  },
+  "filter": {
+    "enabled": false,
+    "userCode": "\treturn True"
+  },
+  "transform": {
+    "enabled": false,
+    "userCode": "\treturn event.data"
+  },
+  "transformEncoder": {
+    "type": "ignition.jsonObject",
+    "properties": {
+      "encoding": "UTF-8"
+    }
+  },
+  "onError": {
+    "enabled": false,
+    "userCode": ""
+  }
+}

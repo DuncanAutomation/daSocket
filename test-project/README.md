@@ -15,7 +15,10 @@ from one Perspective page. Test IDs (A1, C3, H1, ...) are the same as in the pla
 3. Open `http://<vm-ip>:8088/data/perspective/client/daSocketTests` in a browser.
 
 The project needs the daSocket module and Perspective (included in a standard install). It has no tags,
-database connections or gateway settings, so importing it changes nothing else on the gateway.
+database connections or gateway settings, so importing it changes nothing else on the gateway. It also holds
+one Event Stream, `haStream`, which ships **disabled** and only matters if the Event Streams module is installed.
+
+The page has two tabs: **Acceptance tests** (sections A to I of the plan) and **Event Streams** (section K).
 
 ## Use it
 
@@ -38,7 +41,22 @@ database connections or gateway settings, so importing it changes nothing else o
    - **I1, then I2**: press I1, restart the gateway (leave the module installed and running), and
      press I2 once the page reconnects. Uses only Home Assistant.
 4. **Check now (snapshot)** logs every open connection, its status and last error, and the module's
-   thread count. **Close all connections** cleans up between tests.
+   thread count. **Close all connections** cleans up between tests. **Clear results** empties the results
+   table of the tab you are on; the log stays until you press **Clear log**.
+
+## Event Streams tab
+
+Needs the Event Streams module. The project's Event Stream `haStream` uses the daSocket WebSocket source
+(connection name `esHa`) and one Script handler that hands every event to `dasocketAT.es.record()`, so the
+tests can see what the stream delivered.
+
+1. In the Designer, open **Event Streams > haStream**. In the Source, set the URL to
+   `ws://<pi-ip>:8123/api/websocket`, tick **Enabled**, and save.
+2. On the **Event Streams** tab, paste the token (or a token file path). The stream itself never stores
+   the token: ES2 sends the login on the stream's own connection with `system.dasocket.send("esHa", ...)`.
+   Because of that, Home Assistant asks for a login again after every reconnect; press ES2 again then.
+3. Run ES1 to ES7 in order. ES4 waits for you to toggle a light. For ES8, press it, then untick Enabled on
+   `haStream` and save, then tick it again and save.
 
 Results and the log are kept in Gateway memory only. They are lost when the gateway restarts, so copy
 anything you want to keep into the plan's tick boxes and findings log.
@@ -63,11 +81,12 @@ self-test) is included too: `daSocketTest.runTest()`.
 |--------|---------------|
 | `dasocketAT.cases` | One function per test case, and the list the view shows |
 | `dasocketAT.ha` | Home Assistant login, ping, subscribe helpers |
+| `dasocketAT.es` | Event Streams test cases, and `record()` used by the `haStream` handler |
 | `dasocketAT.runner` | Runs a case in the background, keeps results and the log |
 | `daSocketTest` | The original quick self-test (`jython/daSocketTest.py`) |
 
-The view `daSocketTests` only has buttons and bindings: each button calls
-`dasocketAT.runner.start("<id>", self.view.custom)`.
+The page shows the view `Main`, a tab container holding the views `daSocketTests` and `EventStreamTests`.
+Those only have buttons and bindings: each button calls `dasocketAT.runner.start("<id>", self.view.custom)`.
 
 ## Tried before release
 
@@ -76,3 +95,5 @@ against a stand-in Home Assistant (same login, ping and subscribe messages) and 
 case passed. The first run found two unclear error messages in D1 (a 404 handshake and an unknown host),
 which the module now reports as "The server refused the WebSocket handshake (HTTP 404)" and
 "Unknown host ...". D5 (power pulled) could not be simulated there; it needs the real Pi.
+The Event Streams tab was tried the same way (Event Streams 1.3.11 on that gateway, stream pointed at the
+stand-in Home Assistant): ES1 to ES8 passed.
