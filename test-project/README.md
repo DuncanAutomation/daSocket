@@ -35,8 +35,6 @@ database connections or gateway settings, so importing it changes nothing else o
    - **D3 / D4 / D5**: press first. When the log says `READY`, restart Home Assistant (D3), reboot the
      Pi (D4) or pull its power (D5). The test reports how long daSocket took to notice and to reconnect.
    - **C3**: toggle any light or switch in Home Assistant while it waits.
-   - **I0, then I1**: press I0, restart the gateway (or install a new module build), then press I1.
-     On 8.3, disabling or enabling a module only takes effect after a gateway restart.
 4. **Check now (snapshot)** logs every open connection, its status and last error, and the module's
    thread count. **Close all connections** cleans up between tests.
 

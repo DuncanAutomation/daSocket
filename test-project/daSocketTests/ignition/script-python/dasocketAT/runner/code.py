@@ -34,7 +34,7 @@ def _state():
     g = system.util.getGlobals()
     st = g.get(STATE_KEY)
     if st is None:
-        st = {"results": {}, "log": [], "running": None, "stop": False, "nextId": int(time.time()), "threads": []}
+        st = {"results": {}, "log": [], "running": None, "stop": False, "nextId": int(time.time())}
         g[STATE_KEY] = st
     return st
 

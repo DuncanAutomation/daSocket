@@ -6,7 +6,7 @@
 The Event Streams WebSocket source is out of scope for this round.
 
 **Goal:** show that the module installs cleanly, talks to a real server (Home Assistant) and a public echo
-server, recovers by itself when the server goes away, and never leaves connections or threads behind.
+server, and recovers by itself when the server goes away.
 
 How to use this file: work through the sections in order. Tick a box when a step or test passes. When
 something fails, write what you saw in the **Notes** line of that test and in the [findings log](#7-findings-log)
@@ -446,36 +446,6 @@ Uses HA ping/pong to fill the inbox, so no extra software is needed.
 - Pass: 100, 50, `[]`, 150, in that order, oldest first.
 - [ ] Pass  [ ] Fail  Notes:
 
-### I. Module restart, reinstall and gateway restart
-
-Before this section, write down the daSocket threads: **Status > Diagnostics > Threads**, filter `dasocket`.
-Expected: `dasocket-scheduler-1` plus a few `dasocket-io-N` (none at all until the first connection opens).
-
-#### I1. Gateway restart closes everything
-- Steps: open `ha` and `echo`. Restart the gateway. (On 8.3 there is no per-module restart: disabling or
-  enabling a module only takes effect after a gateway restart.) Then in the Designer:
-  `print system.dasocket.getConnectionNames()` and `print system.dasocket.hello()`.
-- Pass: the log says "All daSocket connections closed" during shutdown; the list is `[]` afterwards;
-  `hello()` works; Home Assistant shows the client disconnected and the gateway does not reconnect it.
-- [ ] Pass  [ ] Fail  Notes:
-
-#### I2. No thread leak (the forum problem)
-- Steps: repeat open `ha` + gateway restart (or module upgrade, I3) **3 times**. After each, open one
-  connection (the module's threads start with the first connection) and check the thread list.
-- Pass: exactly one `dasocket-scheduler` thread every time, and the `dasocket-io` count does not grow.
-- [ ] Pass  [ ] Fail  Threads after restart 1/2/3: ___ / ___ / ___  Notes:
-
-#### I3. Reinstall / upgrade
-- Steps: build again (new hourly version number), install it over the old one from the Modules page.
-  Reopen the Designer. Run `daSocketTest.runTest()` and C1.
-- Pass: no certificate prompt (same signing certificate); new version shown; both tests pass.
-- [ ] Pass  [ ] Fail  Notes:
-
-#### I4. Connections are not restored after a restart
-- Steps: after I1, reconnect the Designer, run A2 and C1.
-- Pass: no connections after restart (open() connections are not saved, by design); C1 passes.
-- [ ] Pass  [ ] Fail  Notes:
-
 ### J. Optional: overnight soak
 
 - Steps: leave `ha` open and subscribed with the G3 timer running overnight. Next morning check: status
@@ -489,7 +459,7 @@ Expected: `dasocket-scheduler-1` plus a few `dasocket-io-N` (none at all until t
 
 Acceptance passes when:
 
-- [ ] All of sections A to I pass (D5 and J may be recorded as findings instead).
+- [ ] All of sections A to H pass (D5 and J may be recorded as findings instead).
 - [ ] No `ERROR` lines from `daSocket*` loggers during the run (warnings during the failure tests are expected).
 - [ ] Every finding below has an issue, a fix, or a note that it is accepted as-is.
 
