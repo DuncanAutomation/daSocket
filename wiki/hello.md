@@ -6,9 +6,9 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 $\color{Orange}\Large{\textbf{Video}}$
 
-[![Watch the hello() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/hello.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/hello.mp4)
+[![Watch the hello() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/hello.jpg)](https://github.com/DuncanAutomation/daSocket/raw/main/videos/hello.mp4)
 
-[Watch: Lane and Nano explain hello()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/hello.mp4) (about 1 minute, with sound and captions)
+[Watch: Lane and Nano explain hello()](https://github.com/DuncanAutomation/daSocket/raw/main/videos/hello.mp4) (about 1 minute, with sound and captions; the link downloads the video, then open it to play)
 
 ***
 

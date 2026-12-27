@@ -6,9 +6,9 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 $\color{Orange}\Large{\textbf{Video}}$
 
-[![Watch the getLastError() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/getLastError.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getLastError.mp4)
+[![Watch the getLastError() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/getLastError.jpg)](https://github.com/DuncanAutomation/daSocket/raw/main/videos/getLastError.mp4)
 
-[Watch: Lane and Nano explain getLastError()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/getLastError.mp4) (about 1 minute, with sound and captions)
+[Watch: Lane and Nano explain getLastError()](https://github.com/DuncanAutomation/daSocket/raw/main/videos/getLastError.mp4) (about 1 minute, with sound and captions; the link downloads the video, then open it to play)
 
 ***
 

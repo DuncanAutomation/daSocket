@@ -6,9 +6,9 @@ $\color{Green}\textbf{Event Streams module: NOT required}$
 
 $\color{Orange}\Large{\textbf{Video}}$
 
-[![Watch the close() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/close.jpg)](https://github.com/DuncanAutomation/daSocket/blob/main/videos/close.mp4)
+[![Watch the close() video](https://raw.githubusercontent.com/DuncanAutomation/daSocket/main/videos/thumbnails/close.jpg)](https://github.com/DuncanAutomation/daSocket/raw/main/videos/close.mp4)
 
-[Watch: Lane and Nano explain close()](https://github.com/DuncanAutomation/daSocket/blob/main/videos/close.mp4) (about 1 minute, with sound and captions)
+[Watch: Lane and Nano explain close()](https://github.com/DuncanAutomation/daSocket/raw/main/videos/close.mp4) (about 1 minute, with sound and captions; the link downloads the video, then open it to play)
 
 ***
 
