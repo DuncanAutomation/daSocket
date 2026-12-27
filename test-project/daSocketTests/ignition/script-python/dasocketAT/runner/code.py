@@ -188,14 +188,23 @@ def _execute(caseId, cfg, printer=None):
     return result
 
 
+def _notice(text):
+    """A short message the status line shows for a few seconds (for example "busy")."""
+    _state()["notice"] = {"text": text, "at": time.time()}
+    _log(text)
+
+
 def start(caseId, viewConfig):
-    """Runs one case in the background. Returns a short message for the view."""
+    """Runs one case in the background. Progress and the result show on the status line."""
     st = _state()
     if st["running"]:
-        return "Busy: %s is still running. Wait, or press Stop." % st["running"]
+        _notice("Busy: %s is still running. Wait, or press Stop." % st["running"])
+        return
     if dasocketAT.cases.get(caseId) is None:
-        return "Unknown test %s" % caseId
+        _notice("Unknown test %s" % caseId)
+        return
     cfg = readConfig(viewConfig)
+    st["notice"] = None
     st["running"] = caseId
 
     def work():
@@ -205,7 +214,6 @@ def start(caseId, viewConfig):
             _state()["running"] = None
 
     system.util.invokeAsynchronous(work)
-    return ""  # the status line shows progress and the result
 
 
 def runNow(caseId, cfg):
@@ -299,6 +307,9 @@ def resultsTable():
 def statusText():
     """One line for the top of the view: what is running, or how the last test ended."""
     st = _state()
+    notice = st.get("notice")
+    if notice and time.time() - notice["at"] < 5:
+        return notice["text"]
     if st["running"]:
         r = st["results"].get(st["running"]) or {}
         return "Running %s ...  %s" % (st["running"], r.get("detail", ""))
@@ -322,5 +333,7 @@ def statusStyle():
 
 
 def logText():
+    """The newest 150 log lines, newest first, so the latest is always in view."""
     lines = _state()["log"][-150:]
+    lines.reverse()
     return "```\n%s\n```" % "\n".join(lines) if lines else "_No log yet._"

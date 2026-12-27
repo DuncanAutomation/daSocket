@@ -26,10 +26,10 @@ database connections or gateway settings, so importing it changes nothing else o
      its path in **token file** (read on the gateway each time a test starts).
    - **Echo server URL**: a public echo server (default `wss://ws.postman-echo.com/raw`).
    - **Unused address**: a `ws://` URL on your LAN where nothing answers, used by the timeout tests (E).
-2. Press a test button. Tests run one at a time on the Gateway. The colored status line under the
-   buttons at the top shows what is running and how the last test ended (green pass, red fail). The
-   **Results** table and the **Log** on the right update every second. Press **Stop running test** to
-   end a long one early.
+2. The page has three columns: **Tests** on the left (20 %), **Results** in the middle and the **Log**
+   on the right (40 % each, newest line at the top). Press a test button. Tests run one at a time on the
+   Gateway. The colored status line at the top shows what is running and how the last test ended
+   (green pass, red fail, yellow running). Press **Stop running test** to end a long one early.
 3. Some tests need you to do something while they watch:
    - **D2**: power the Pi off first, then press.
    - **D3 / D4 / D5**: press first. When the log says `READY`, restart Home Assistant (D3), reboot the
