@@ -446,6 +446,22 @@ Uses HA ping/pong to fill the inbox, so no extra software is needed.
 - Pass: 100, 50, `[]`, 150, in that order, oldest first.
 - [ ] Pass  [ ] Fail  Notes:
 
+### I. Gateway restart (Home Assistant only)
+
+Checks that a gateway restart closes every connection and that the module comes back cleanly, without
+leftover threads (the thread leak from the forum post). The module stays installed and running the whole
+time: don't stop or disable it.
+
+#### I1 / I2. Restart closes everything and the module comes back clean
+- Steps: (1) press **I1** on the test page. It logs in to Home Assistant and notes the module's threads.
+  (2) Restart the gateway. (3) When the page reconnects, press **I2**.
+  Without the test page: open and log in to `ha` (C1), restart the gateway, then run A2 and C1, and check
+  **Status > Diagnostics > Threads** (filter `dasocket`).
+- Pass: after the restart there are no connections (`open()` connections are not saved, by design);
+  `hello()` works; Home Assistant can be opened and logged in to again; exactly one `dasocket-scheduler`
+  thread exists after that first connection.
+- [ ] Pass  [ ] Fail  Notes:
+
 ### J. Optional: overnight soak
 
 - Steps: leave `ha` open and subscribed with the G3 timer running overnight. Next morning check: status
@@ -459,7 +475,7 @@ Uses HA ping/pong to fill the inbox, so no extra software is needed.
 
 Acceptance passes when:
 
-- [ ] All of sections A to H pass (D5 and J may be recorded as findings instead).
+- [ ] All of sections A to I pass (D5 and J may be recorded as findings instead).
 - [ ] No `ERROR` lines from `daSocket*` loggers during the run (warnings during the failure tests are expected).
 - [ ] Every finding below has an issue, a fix, or a note that it is accepted as-is.
 
