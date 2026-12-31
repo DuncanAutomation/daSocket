@@ -1,0 +1,524 @@
+{
+  "custom": {
+    "token": "",
+    "tokenFile": ""
+  },
+  "propConfig": {
+    "custom.token": {
+      "persistent": false
+    }
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1100,
+      "width": 1400
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "10px",
+        "height": "100%",
+        "boxSizing": "border-box"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Event Monitor",
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "bold"
+          }
+        }
+      },
+      {
+        "type": "ia.display.markdown",
+        "meta": {
+          "name": "Intro"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "source": "**Before the first run:** in the Designer, open **Event Streams > haMonitor**. In the Source, set the URL to your Home Assistant (for example `ws://192.168.1.20:8123/api/websocket`), tick **Enabled**, and save. The stream logs in by itself with the Gateway secret `HomeAssistant` / `token` (the one haDashboard uses). Without that secret, enter the token here and press **Log in**; it is kept in Gateway memory only. The stream then writes every change to the tags in `[default]daSocket/EventMonitor`.",
+          "style": {
+            "fontSize": "12px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Settings"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Token"
+            },
+            "position": {
+              "basis": "220px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_74"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "HA token (never saved)",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.password-field",
+                "meta": {
+                  "name": "Field_73"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": ""
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.token"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "TokenFile"
+            },
+            "position": {
+              "basis": "240px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label_77"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "...or token file on the gateway machine",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "ia.input.text-field",
+                "meta": {
+                  "name": "Field_76"
+                },
+                "position": {
+                  "basis": "32px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": "/home/ignition/ha-token.txt"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.tokenFile"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Buttons"
+        },
+        "position": {
+          "basis": "auto",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "nowrap",
+          "style": {
+            "alignItems": "center",
+            "marginBottom": "6px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "LogIn"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Log in",
+              "primary": true,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.monitor.useToken(self.view.custom)"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "Reconnect"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Reconnect",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.monitor.reconnect()"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": {
+              "name": "ClearLog"
+            },
+            "position": {
+              "basis": "auto",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Clear log",
+              "primary": false,
+              "style": {
+                "margin": "4px"
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tdasocketAT.monitor.clearLog()"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Status"
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontWeight": "bold"
+              }
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "now(1000)"
+                  },
+                  "transforms": [
+                    {
+                      "type": "script",
+                      "code": "\treturn dasocketAT.monitor.statusText()"
+                    }
+                  ]
+                }
+              },
+              "props.style": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "now(1000)"
+                  },
+                  "transforms": [
+                    {
+                      "type": "script",
+                      "code": "\treturn dasocketAT.monitor.statusStyle()"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Columns"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 1,
+          "shrink": 1
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "nowrap",
+          "style": {}
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "TagsColumn"
+            },
+            "position": {
+              "basis": "50%",
+              "grow": 0,
+              "shrink": 1
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {
+                "paddingRight": "8px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "TagsTitle"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Tags",
+                  "style": {
+                    "fontSize": "15px",
+                    "fontWeight": "bold",
+                    "marginTop": "0px"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.flex-repeater",
+                "meta": {
+                  "name": "Tags"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "path": "EventMonitorItem",
+                  "useDefaultViewHeight": false,
+                  "useDefaultViewWidth": false,
+                  "elementPosition": {
+                    "basis": "34px",
+                    "grow": 0,
+                    "shrink": 0
+                  },
+                  "style": {
+                    "overflow": "auto",
+                    "border": "1px solid #ccc"
+                  }
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "now(0)"
+                      },
+                      "transforms": [
+                        {
+                          "type": "script",
+                          "code": "\treturn dasocketAT.monitor.tagRows()"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "LogColumn"
+            },
+            "position": {
+              "basis": "50%",
+              "grow": 0,
+              "shrink": 1
+            },
+            "props": {
+              "direction": "column",
+              "wrap": "nowrap",
+              "style": {}
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "LogTitle"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Log (newest at the top)",
+                  "style": {
+                    "fontSize": "15px",
+                    "fontWeight": "bold",
+                    "marginTop": "0px"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.markdown",
+                "meta": {
+                  "name": "Log"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "props": {
+                  "style": {
+                    "overflow": "auto",
+                    "fontSize": "12px",
+                    "border": "1px solid #ccc",
+                    "padding": "4px"
+                  }
+                },
+                "propConfig": {
+                  "props.source": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "now(1000)"
+                      },
+                      "transforms": [
+                        {
+                          "type": "script",
+                          "code": "\treturn dasocketAT.monitor.logText()"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

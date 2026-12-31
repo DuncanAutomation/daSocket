@@ -494,6 +494,22 @@ Setup: in the Designer, open **Event Streams > haStream**, set the source URL to
 
 - [ ] ES1  [ ] ES2  [ ] ES3  [ ] ES4  [ ] ES5  [ ] ES6  [ ] ES7  [ ] ES8  Notes:
 
+### L. Event Monitor (needs the Event Streams module)
+
+Look at the **Event Monitor** tab of the test page. The Event Stream `haMonitor` (connection `esMonitor`) writes
+one tag per Home Assistant item, in `[default]daSocket/EventMonitor`. Set it up as described in
+[test-project/README.md](../test-project/README.md#event-monitor-tab). There are no buttons to run; do the
+action and watch.
+
+| ID | Do this | Pass |
+|----|---------|------|
+| EM1 | Enable `haMonitor` and log in | the status line is green and all nine tags have the value Home Assistant shows |
+| EM2 | Switch the table lamp and change its brightness | both lamp tags follow within a second or two, and the log shows old and new value |
+| EM3 | Restart Home Assistant | the status line turns red, then green again, and the tags update again without any help |
+| EM4 | Close the page, change the lamp, look at the tag in the Designer's Tag Browser | the tag changed: the stream works without the page |
+
+- [ ] EM1  [ ] EM2  [ ] EM3  [ ] EM4  Notes:
+
 ---
 
 ## 5. Exit criteria
@@ -501,7 +517,7 @@ Setup: in the Designer, open **Event Streams > haStream**, set the source URL to
 Acceptance passes when:
 
 - [ ] All of sections A to I pass (D5 and J may be recorded as findings instead).
-- [ ] If the gateway has Event Streams: section K passes.
+- [ ] If the gateway has Event Streams: sections K and L pass.
 - [ ] No `ERROR` lines from `daSocket*` loggers during the run (warnings during the failure tests are expected).
 - [ ] Every finding below has an issue, a fix, or a note that it is accepted as-is.
 

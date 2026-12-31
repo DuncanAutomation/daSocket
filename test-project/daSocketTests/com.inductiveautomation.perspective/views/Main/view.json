@@ -33,7 +33,8 @@
           "currentTabIndex": 0,
           "tabs": [
             "Acceptance tests",
-            "Event Streams"
+            "Event Streams",
+            "Event Monitor"
           ],
           "tabSize": {
             "width": 170,
@@ -70,6 +71,21 @@
             },
             "props": {
               "path": "EventStreamTests",
+              "style": {
+                "height": "100%"
+              }
+            }
+          },
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "EventMonitor"
+            },
+            "position": {
+              "tabIndex": 2
+            },
+            "props": {
+              "path": "EventMonitor",
               "style": {
                 "height": "100%"
               }
