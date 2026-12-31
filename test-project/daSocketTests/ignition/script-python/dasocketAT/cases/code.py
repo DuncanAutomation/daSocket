@@ -15,7 +15,8 @@ expectError = dasocketAT.runner.expectError
 
 
 def _names():
-    return list(system.dasocket.getConnectionNames())
+    """Open connections, without the Event Monitor's: that one is always there while its stream is enabled."""
+    return [name for name in system.dasocket.getConnectionNames() if name != dasocketAT.monitor.CONN]
 
 
 def _timedOpen(name, url, timeoutMs=None):

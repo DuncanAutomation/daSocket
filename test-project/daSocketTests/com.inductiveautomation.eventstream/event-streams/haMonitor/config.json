@@ -1,0 +1,84 @@
+{
+  "enabled": false,
+  "source": {
+    "type": "com.duncanautomation.dasocket.websocket-source",
+    "config": {
+      "connectionName": "esMonitor",
+      "url": "ws://192.168.1.20:8123/api/websocket",
+      "headers": "",
+      "sendOnOpen": "",
+      "reconnectMinMs": 1000,
+      "reconnectMaxMs": 60000,
+      "pingIntervalSec": 30
+    }
+  },
+  "sourceEncoder": {
+    "type": "ignition.string",
+    "properties": {
+      "encoding": "UTF-8"
+    }
+  },
+  "handlers": [
+    {
+      "enabled": true,
+      "type": "ignition.tag",
+      "config": {
+        "tagPath": {
+          "data": "{event.data.tagPath}",
+          "type": "EXPRESSION"
+        },
+        "value": {
+          "data": "{event.data.value}",
+          "type": "EXPRESSION"
+        },
+        "quality": {
+          "data": "{event.data.quality}",
+          "type": "EXPRESSION"
+        },
+        "timestamp": {
+          "data": "{event.data.timestamp}",
+          "type": "EXPRESSION"
+        }
+      },
+      "failureStrategy": {
+        "type": "IGNORE",
+        "retryPolicy": null
+      }
+    },
+    {
+      "enabled": true,
+      "type": "ignition.script",
+      "config": {
+        "userCode": "\t# Writes the log on the Event Monitor tab.\n\tdasocketAT.monitor.record(events)"
+      },
+      "failureStrategy": {
+        "type": "IGNORE",
+        "retryPolicy": null
+      }
+    }
+  ],
+  "batch": {
+    "debounceMs": 100,
+    "maxWaitMs": 1000,
+    "maxQueueSize": 0,
+    "overflow": "DROP_OLDEST"
+  },
+  "filter": {
+    "enabled": true,
+    "userCode": "\t# True for a new value of an item. Also answers Home Assistant's login messages.\n\treturn dasocketAT.monitor.wanted(event, state)"
+  },
+  "transform": {
+    "enabled": true,
+    "userCode": "\t# Returns {\"tagPath\", \"value\", \"quality\", \"timestamp\", ...} for the handlers.\n\treturn dasocketAT.monitor.toTagEvent(event)"
+  },
+  "transformEncoder": {
+    "type": "ignition.jsonObject",
+    "properties": {
+      "encoding": "UTF-8"
+    }
+  },
+  "onError": {
+    "enabled": false,
+    "userCode": ""
+  }
+}

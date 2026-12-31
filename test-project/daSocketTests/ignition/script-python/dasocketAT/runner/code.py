@@ -281,7 +281,8 @@ def snapshot():
 
 
 def closeAll():
-    names = list(system.dasocket.getConnectionNames())
+    # Not the Event Monitor's connection: its Event Stream would stay without one until it is restarted.
+    names = [name for name in system.dasocket.getConnectionNames() if name != dasocketAT.monitor.CONN]
     for name in names:
         try:
             system.dasocket.close(name)
